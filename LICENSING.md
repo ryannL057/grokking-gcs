@@ -7,9 +7,10 @@ The authors permit commercial and noncommercial reuse under the following terms.
 | Original code, scripts, configurations, manifests and repository documentation, including `examples/checkpoints/config.json` | [MIT](LICENSE) |
 | Numerical results and accompanying metadata under `results/reference/` | [CC BY 4.0](LICENSE-DATA) |
 | Example weights, geometry and numerical metadata under `examples/checkpoints/`, except `config.json` | [CC BY 4.0](LICENSE-DATA) |
+| Numerical results and accompanying metadata under `arxiv_additions/appendix_e_data/` | [CC BY 4.0](LICENSE-DATA) |
 | Third-party material and installed dependencies | Their existing terms; see [THIRD_PARTY.md](THIRD_PARTY.md) |
 
-The two directory-specific data licenses take precedence over the repository's MIT default for those assets; the example's `config.json` remains MIT. Machine-readable scope and license-text hashes are in [project_licenses.json](manifests/project_licenses.json). The Python wheel contains the MIT software package and its third-party notice; the data and example weights are distributed with the source repository.
+The directory-specific data licenses take precedence over the repository's MIT default for those assets; the example's `config.json` remains MIT. Machine-readable scope and license-text hashes are in [project_licenses.json](manifests/project_licenses.json). The Python wheel contains the MIT software package and its third-party notice; the data and example weights are distributed with the source repository.
 
 For MIT-covered files, retain the copyright and permission notice when redistributing copies or substantial portions. For CC BY 4.0 material, retain the supplied attribution and license information and indicate modifications as required by that license. Both licenses allow commercial use, modification and redistribution.
 

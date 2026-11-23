@@ -4,6 +4,8 @@ Modular-arithmetic inputs and labels are generated from the chosen operation and
 
 Saved results are in `results/reference/` (about 28 MiB). The three example checkpoints, geometry and metadata are in `examples/checkpoints/` (about 7.24 MiB). The [artifact manifest](../manifests/artifacts.json) records their exact sizes and SHA-256 checksums. Run `python scripts/verify_artifacts.py` to check the bundle.
 
+Measurements added for the arXiv version are in `arxiv_additions/appendix_e_data/` (about 7 MiB). They have their own checksum manifest, which `python arxiv_additions/appendix_e.py --check` verifies.
+
 Numerical results and example weights use CC BY 4.0. Original code, configs and documentation use MIT, including `examples/checkpoints/config.json`. See [license scope](../LICENSING.md) and the asset-directory notices.
 
 Write new experiments under `data/` and generated figures or reports under `outputs/`. These directories, virtual environments and new checkpoints are ignored by Git.

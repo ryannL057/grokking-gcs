@@ -19,9 +19,15 @@
       "spdx_id": "CC-BY-4.0",
       "license_file": "LICENSE-DATA",
       "notice_file": "examples/checkpoints/LICENSE"
+    },
+    {
+      "path_prefix": "arxiv_additions/appendix_e_data/",
+      "spdx_id": "CC-BY-4.0",
+      "license_file": "LICENSE-DATA",
+      "notice_file": "arxiv_additions/appendix_e_data/LICENSE"
     }
   ],
-  "data_scope_includes": "Numerical records, weights, geometry and accompanying provenance/measurement metadata in the two asset directories. The standalone experiment config examples/checkpoints/config.json remains MIT.",
+  "data_scope_includes": "Numerical records, weights, geometry and accompanying provenance/measurement metadata in the asset directories listed above. The standalone experiment config examples/checkpoints/config.json remains MIT.",
   "third_party": "Existing third-party copyright and permission notices remain in force; see THIRD_PARTY.md and manifests/licensed_sources.json.",
   "software_distribution": {
     "spdx_id": "MIT",

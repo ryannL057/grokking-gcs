@@ -1,0 +1,19 @@
+{
+  "description": "Two runs of the 104-run cohort are stored and listed as ReLU addition with seed 777 but are multiplication runs. Their run IDs, directory names and the task field of the reference tables are left as archived; analyses that group by task apply this table.",
+  "found_on": "2026-11-22",
+  "evidence": "Agreement of each final model with a*b mod 113 and with a+b mod 113 over all 12,769 input pairs, from the accuracy fields of appendix_e_data/kernel_baselines and appendix_e_data/kernel_baselines_addition_labels. Recomputed by appendix_e.py under relabeled_runs/evidence.",
+  "runs": [
+    {
+      "run_id": "2l_relu_add_s777",
+      "historical_directory": "checkpoints/2layer/ReLU/add",
+      "stored_task": "add",
+      "task": "mul"
+    },
+    {
+      "run_id": "3l_relu_add_s777",
+      "historical_directory": "checkpoints/3layer/ReLU/add",
+      "stored_task": "add",
+      "task": "mul"
+    }
+  ]
+}

@@ -61,3 +61,5 @@ The machine-readable [registry](../manifests/paper_map.json) gives input paths a
 | 36 planned endpoints, p97 counterexample and downstream sites | `app_interventions.task_algebra` |
 
 Figure and table numbers, titles, pages and values follow the NeurIPS 2026 camera-ready PDF.
+
+Tables 16 and 17 and the other numbers of Appendix E belong to the version prepared for arXiv. `python arxiv_additions/appendix_e.py --check` recomputes them. That version also counts two runs stored as ReLU addition as multiplication, so its Table 9 differs from `tab09` in the addition and multiplication rows, and the lower end of its attention bootstrap interval differs from `app_robustness` by 0.001. See [additions in the arXiv version](../arxiv_additions/README.md).
