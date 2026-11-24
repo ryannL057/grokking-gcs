@@ -89,13 +89,13 @@ One response-norm control remains incomplete: its historical summary is included
 
 ## arXiv version
 
-The version of the paper prepared for arXiv adds Appendix E. It compares MLP coherence with tangent-kernel and stiffness quantities on the same checkpoints, reports reset costs for six further donor checkpoints and gives the unscaled scores. [`arxiv_additions/`](arxiv_additions/README.md) holds the added measurements and recomputes these numbers:
+The version of the paper prepared for arXiv adds analyses in its Table 3 and Appendix E. It compares MLP coherence with tangent-kernel and stiffness quantities on the same checkpoints, reports reset costs for six further donor checkpoints and gives the unscaled scores. Because Table 3 is new, Tables 4 to 16 of that version are Tables 3 to 15 of the result index above. [`arxiv_additions/`](arxiv_additions/README.md) holds the added measurements and recomputes these numbers:
 
 ```bash
 python arxiv_additions/appendix_e.py --check
 ```
 
-That version also corrects the task label of two runs. The two- and three-layer runs stored as ReLU addition with seed 777 are multiplication runs, which changes two rows of Table 9 and one interval bound. The result index above follows the proceedings version, and the [note on the two runs](arxiv_additions/README.md#two-relabeled-runs) lists both sets of values.
+That version also corrects the task label of two runs. The two- and three-layer runs stored as ReLU addition with seed 777 are multiplication runs, which changes two rows of the criteria by operation (Table 9 in the proceedings version, Table 10 in the arXiv version) and one interval bound. The result index above follows the proceedings version, and the [note on the two runs](arxiv_additions/README.md#two-relabeled-runs) lists both sets of values.
 
 ## Open directions
 

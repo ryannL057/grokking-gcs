@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute Appendix E of the arXiv version and the two results that version corrects.
+"""Recompute the analyses added in the arXiv version (its Table 3 and Appendix E) and the two results it corrects.
 
 Everything is computed from files in this repository: the measurements in
 ``arxiv_additions/appendix_e_data`` and the saved results in ``results/reference``.
@@ -36,7 +36,7 @@ def median(values) -> float:
 
 
 # ---------------------------------------------------------------------------
-# E.1  Tangent-kernel and stiffness quantities (Table 16)
+# E.1  Tangent-kernel and stiffness quantities (Table 17)
 # ---------------------------------------------------------------------------
 
 def load_kernel_runs(folder: Path = DATA / 'kernel_baselines') -> list[dict]:
@@ -141,7 +141,7 @@ def answer_sharing(runs: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# E.2  Reset costs by donor checkpoint (Table 17)
+# E.2  Reset costs by donor checkpoint (Table 3 in Section 4.2, donors defined in Appendix E.2)
 # ---------------------------------------------------------------------------
 
 def reset_costs_by_donor(ref: Path) -> dict:
@@ -210,7 +210,7 @@ def reset_costs_by_donor(ref: Path) -> dict:
     exceptions = random[~(random.attention > random.mlp)]
     late = random[random.offset >= 3500]
     return {
-        'table17': table,
+        'donor_table': table,
         'peak_donor_epochs_before_t_minus': sorted(int(-v) for v in peak.from_t_minus[peak.from_t_minus < 0]),
         'first_99_attention_cost_at_least_0.08': int((first99.attention >= .08).sum()),
         'random_window': {
@@ -356,7 +356,7 @@ def relabeled_runs(ref: Path, runs: list[dict]) -> dict:
                             'listed_as_corrected_task': int(same[~same.source.isin(directories)
                                                                  & same.task.isin(set(directories.values()))].grok_epoch.iloc[0])}
     return {'evidence': evidence, 'grok_epochs': grok,
-            'table9_proceedings': by_task(per_run), 'table9_arxiv': by_task(corrected),
+            'by_task_proceedings': by_task(per_run), 'by_task_arxiv': by_task(corrected),
             'counts_by_depth_unchanged': by_depth(per_run) == by_depth(corrected),
             'bootstrap_proceedings': _cluster_bootstrap(robustness), 'bootstrap_arxiv': _cluster_bootstrap(relabeled)}
 
@@ -427,7 +427,7 @@ def _clean(value):
 
 def report(result: dict) -> str:
     kernel, donors = result['E1_kernel_comparison']['by_depth'], result['E2_reset_costs_by_donor']
-    lines = ['Table 16. Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
+    lines = ['Table 17. Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
              f"{'':28}{'1 layer':>14}{'2 layers':>14}{'3 layers':>14}"]
     for name, label in [('mlp_gcs', 'MLP GCS'), ('kernel_cosine', 'Kernel cosine'), ('stiffness_cosine', 'Stiffness cosine')]:
         cells = [f"{kernel[d][name]['recovery_at_grok']}/{kernel[d]['n']} / {kernel[d][name]['recovery_at_maximum']}/{kernel[d]['n']}"
@@ -436,9 +436,9 @@ def report(result: dict) -> str:
     for name, label in [('mlp_gcs', 'Recovered share, MLP GCS'), ('kernel_cosine', 'Recovered share, kernel')]:
         lines.append(f'{label:28}' + ''.join(f"{kernel[d][name]['recovered_share_median']:>14.2f}" for d in '123'))
     lines.append(f"{'First-difference correlation':28}" + ''.join(f"{kernel[d]['first_difference_correlation_median']:>14.3f}" for d in '123'))
-    lines += ['', 'Table 17. Reset costs by donor checkpoint, mean (median) over 17 runs',
+    lines += ['', 'Table 3. Reset costs by donor checkpoint, mean (median) over 17 runs',
               f"{'donor':26}{'epochs':>8}{'test acc':>10}{'attention':>16}{'MLP':>16}{'attn > MLP':>12}"]
-    for row in donors['table17']:
+    for row in donors['donor_table']:
         lines.append(f"{row['donor']:26}{row['epochs_from_t_grok_median']:>8.0f}{row['donor_test_accuracy_median']:>10.3f}"
                      f"{row['attention_mean']:>9.3f} ({row['attention_median']:.3f})"
                      f"{row['mlp_mean']:>9.3f} ({row['mlp_median']:.3f}){row['attention_costs_more']:>9}/17")
@@ -446,9 +446,9 @@ def report(result: dict) -> str:
     lines += ['', f"Test accuracy at the MLP trough is at most 10% in {trough['test_accuracy_at_most_0.10']}/{trough['n']} runs "
                   f"(median {100 * trough['test_accuracy_median']:.1f}%).",
               f"Same-answer share of neighbor pairs, one-layer runs: median {100 * result['E3_answer_sharing']['one_layer']['median']:.1f}%.",
-              '', 'Table 9 with the two runs counted as multiplication (attention, MLP, joint):']
+              '', 'Table 10 (Table 9 of the proceedings version) with the two runs counted as multiplication (attention, MLP, joint):']
     for task in ['add', 'sub', 'mul', 'div']:
-        new, old = relabel['table9_arxiv'][task], relabel['table9_proceedings'][task]
+        new, old = relabel['by_task_arxiv'][task], relabel['by_task_proceedings'][task]
         cell = lambda r: f"{r['attention_rise_fall']}/{r['n']}, {r['mlp_fall_recovery']}/{r['n']}, {r['joint']}/{r['n']}"
         lines.append(f'  {task}: {cell(new)}' + ('' if new == old else f'   (proceedings version: {cell(old)})'))
     new, old = relabel['bootstrap_arxiv']['attention'], relabel['bootstrap_proceedings']['attention']
@@ -479,8 +479,8 @@ def main(argv=None) -> int:
             flat |= {f'kernel_label_alignment_{k}': v for k, v in row['kernel_label_alignment'].items()}
             flat['first_difference_correlation_median'] = row['first_difference_correlation_median']
             rows.append(flat)
-        pd.DataFrame(rows).to_csv(args.output / 'tab16.csv', index=False)
-        pd.DataFrame(result['E2_reset_costs_by_donor']['table17']).to_csv(args.output / 'tab17.csv', index=False)
+        pd.DataFrame(rows).to_csv(args.output / 'kernel_comparison.csv', index=False)
+        pd.DataFrame(result['E2_reset_costs_by_donor']['donor_table']).to_csv(args.output / 'reset_costs_by_donor.csv', index=False)
     if args.check:
         errors = check(result)
         if errors:

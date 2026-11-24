@@ -2,214 +2,214 @@
  "description": "Values as printed in the arXiv version of the paper. appendix_e.py --check recomputes each one. A numeric entry matches when the recomputed value, times scale if given, rounds to the printed value at the stated number of decimals; an at_most entry is an upper bound stated in the text.",
  "values": [
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/n",
    "printed": 35
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/n",
    "printed": 34
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/n",
    "printed": 35
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/mlp_gcs/recovery_at_grok",
    "printed": 34
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/mlp_gcs/recovery_at_maximum",
    "printed": 34
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/mlp_gcs/recovery_at_grok",
    "printed": 34
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/mlp_gcs/recovery_at_maximum",
    "printed": 34
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/mlp_gcs/recovery_at_grok",
    "printed": 35
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/mlp_gcs/recovery_at_maximum",
    "printed": 35
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_cosine/recovery_at_grok",
    "printed": 1
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_cosine/recovery_at_grok",
    "printed": 10
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_cosine/recovery_at_grok",
    "printed": 27
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_cosine/recovery_at_maximum",
    "printed": 1
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_cosine/recovery_at_maximum",
    "printed": 14
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_cosine/recovery_at_maximum",
    "printed": 32
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/stiffness_cosine/recovery_at_grok",
    "printed": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/stiffness_cosine/recovery_at_grok",
    "printed": 8
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/stiffness_cosine/recovery_at_grok",
    "printed": 27
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/stiffness_cosine/recovery_at_maximum",
    "printed": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/stiffness_cosine/recovery_at_maximum",
    "printed": 14
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/stiffness_cosine/recovery_at_maximum",
    "printed": 33
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/mlp_gcs/recovered_share_median",
    "printed": 0.65,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/mlp_gcs/recovered_share_median",
    "printed": 0.87,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/mlp_gcs/recovered_share_median",
    "printed": 0.75,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_cosine/recovered_share_median",
    "printed": 0.01,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_cosine/recovered_share_median",
    "printed": 0.05,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_cosine/recovered_share_median",
    "printed": 0.15,
    "decimals": 2
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_label_alignment/initial_median",
    "printed": 0.219,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_label_alignment/at_grok_median",
    "printed": 0.219,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/kernel_label_alignment/last_median",
    "printed": 0.198,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_label_alignment/initial_median",
    "printed": 0.198,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_label_alignment/at_grok_median",
    "printed": 0.195,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/kernel_label_alignment/last_median",
    "printed": 0.176,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_label_alignment/initial_median",
    "printed": 0.187,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_label_alignment/at_grok_median",
    "printed": 0.195,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/kernel_label_alignment/last_median",
    "printed": 0.179,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/1/first_difference_correlation_median",
    "printed": 0.443,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/2/first_difference_correlation_median",
    "printed": -0.239,
    "decimals": 3
   },
   {
-   "where": "Table 16",
+   "where": "Table 17",
    "key": "E1_kernel_comparison/by_depth/3/first_difference_correlation_median",
    "printed": 0.24,
    "decimals": 3
@@ -363,305 +363,305 @@
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/epochs_from_t_grok_median",
    "printed": -2000,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/donor_test_accuracy_median",
    "printed": 0.095,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/attention_mean",
    "printed": 0.582,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/attention_median",
    "printed": 0.571,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/mlp_mean",
    "printed": 0.21,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/mlp_median",
    "printed": 0.179,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/0/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/0/attention_costs_more",
    "printed": 15
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/epochs_from_t_grok_median",
    "printed": -2000,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/donor_test_accuracy_median",
    "printed": 0.093,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/attention_mean",
    "printed": 0.562,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/attention_median",
    "printed": 0.556,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/mlp_mean",
    "printed": 0.182,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/mlp_median",
    "printed": 0.156,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/1/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/1/attention_costs_more",
    "printed": 16
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/epochs_from_t_grok_median",
    "printed": -1200,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/donor_test_accuracy_median",
    "printed": 0.19,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/attention_mean",
    "printed": 0.524,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/attention_median",
    "printed": 0.556,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/mlp_mean",
    "printed": 0.151,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/mlp_median",
    "printed": 0.108,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/2/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/2/attention_costs_more",
    "printed": 16
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/epochs_from_t_grok_median",
    "printed": -200,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/donor_test_accuracy_median",
    "printed": 0.576,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/attention_mean",
    "printed": 0.398,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/attention_median",
    "printed": 0.421,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/mlp_mean",
    "printed": 0.031,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/mlp_median",
    "printed": 0.024,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/3/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/3/attention_costs_more",
    "printed": 17
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/epochs_from_t_grok_median",
    "printed": 0,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/donor_test_accuracy_median",
    "printed": 0.734,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/attention_mean",
    "printed": 0.371,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/attention_median",
    "printed": 0.385,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/mlp_mean",
    "printed": 0.022,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/mlp_median",
    "printed": 0.018,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/4/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/4/attention_costs_more",
    "printed": 17
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/epochs_from_t_grok_median",
    "printed": 600,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/donor_test_accuracy_median",
    "printed": 0.995,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/attention_mean",
    "printed": 0.321,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/attention_median",
    "printed": 0.301,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/mlp_mean",
    "printed": 0.01,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/mlp_median",
    "printed": 0.005,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/5/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/5/attention_costs_more",
    "printed": 17
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/epochs_from_t_grok_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/epochs_from_t_grok_median",
    "printed": 1400,
    "decimals": 0
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/donor_test_accuracy_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/donor_test_accuracy_median",
    "printed": 1.0,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/attention_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/attention_mean",
    "printed": 0.244,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/attention_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/attention_median",
    "printed": 0.234,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/mlp_mean",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/mlp_mean",
    "printed": 0.006,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/mlp_median",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/mlp_median",
    "printed": 0.001,
    "decimals": 3
   },
   {
-   "where": "Table 17",
-   "key": "E2_reset_costs_by_donor/table17/6/attention_costs_more",
+   "where": "Table 3",
+   "key": "E2_reset_costs_by_donor/donor_table/6/attention_costs_more",
    "printed": 17
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/5/later_than_t_minus",
+   "key": "E2_reset_costs_by_donor/donor_table/5/later_than_t_minus",
    "printed": 17
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/6/later_than_t_minus",
+   "key": "E2_reset_costs_by_donor/donor_table/6/later_than_t_minus",
    "printed": 17
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/4/same_as_t_minus",
+   "key": "E2_reset_costs_by_donor/donor_table/4/same_as_t_minus",
    "printed": 3
   },
   {
@@ -674,27 +674,27 @@
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/2/same_as_t_minus",
+   "key": "E2_reset_costs_by_donor/donor_table/2/same_as_t_minus",
    "printed": 2
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/3/costs_within_0.002",
+   "key": "E2_reset_costs_by_donor/donor_table/3/costs_within_0.002",
    "printed": 2
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/4/costs_within_0.002",
+   "key": "E2_reset_costs_by_donor/donor_table/4/costs_within_0.002",
    "printed": 2
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/5/costs_within_0.002",
+   "key": "E2_reset_costs_by_donor/donor_table/5/costs_within_0.002",
    "printed": 2
   },
   {
    "where": "Appendix E.2",
-   "key": "E2_reset_costs_by_donor/table17/6/costs_within_0.002",
+   "key": "E2_reset_costs_by_donor/donor_table/6/costs_within_0.002",
    "printed": 3
   },
   {
@@ -713,7 +713,7 @@
    "printed": 10
   },
   {
-   "where": "Section 4.2",
+   "where": "Appendix D.1",
    "key": "E2_reset_costs_by_donor/random_window/epochs_from_t_grok_median",
    "printed": 800,
    "decimals": 0
@@ -987,8 +987,8 @@
    "scale": 100
   },
   {
-   "where": "Table 9 (arXiv version)",
-   "key": "relabeled_runs/table9_arxiv/add",
+   "where": "Table 10 (arXiv version)",
+   "key": "relabeled_runs/by_task_arxiv/add",
    "printed": {
     "n": 24,
     "attention_rise_fall": 23,
@@ -997,8 +997,8 @@
    }
   },
   {
-   "where": "Table 9 (arXiv version)",
-   "key": "relabeled_runs/table9_arxiv/sub",
+   "where": "Table 10 (arXiv version)",
+   "key": "relabeled_runs/by_task_arxiv/sub",
    "printed": {
     "n": 25,
     "attention_rise_fall": 21,
@@ -1007,8 +1007,8 @@
    }
   },
   {
-   "where": "Table 9 (arXiv version)",
-   "key": "relabeled_runs/table9_arxiv/mul",
+   "where": "Table 10 (arXiv version)",
+   "key": "relabeled_runs/by_task_arxiv/mul",
    "printed": {
     "n": 29,
     "attention_rise_fall": 27,
@@ -1017,8 +1017,8 @@
    }
   },
   {
-   "where": "Table 9 (arXiv version)",
-   "key": "relabeled_runs/table9_arxiv/div",
+   "where": "Table 10 (arXiv version)",
+   "key": "relabeled_runs/by_task_arxiv/div",
    "printed": {
     "n": 26,
     "attention_rise_fall": 23,
@@ -1028,7 +1028,7 @@
   },
   {
    "where": "Table 9 (proceedings version)",
-   "key": "relabeled_runs/table9_proceedings/add",
+   "key": "relabeled_runs/by_task_proceedings/add",
    "printed": {
     "n": 26,
     "attention_rise_fall": 25,
@@ -1038,7 +1038,7 @@
   },
   {
    "where": "Table 9 (proceedings version)",
-   "key": "relabeled_runs/table9_proceedings/sub",
+   "key": "relabeled_runs/by_task_proceedings/sub",
    "printed": {
     "n": 25,
     "attention_rise_fall": 21,
@@ -1048,7 +1048,7 @@
   },
   {
    "where": "Table 9 (proceedings version)",
-   "key": "relabeled_runs/table9_proceedings/mul",
+   "key": "relabeled_runs/by_task_proceedings/mul",
    "printed": {
     "n": 27,
     "attention_rise_fall": 25,
@@ -1058,7 +1058,7 @@
   },
   {
    "where": "Table 9 (proceedings version)",
-   "key": "relabeled_runs/table9_proceedings/div",
+   "key": "relabeled_runs/by_task_proceedings/div",
    "printed": {
     "n": 26,
     "attention_rise_fall": 23,
@@ -1096,49 +1096,49 @@
    "at_most": 0.01
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/fraction",
    "printed": 0.99,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/ci025",
    "printed": 0.971,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/ci975",
    "printed": 1.0,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/fraction",
    "printed": 0.904,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/ci025",
    "printed": 0.85,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/ci975",
    "printed": 0.952,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/min_leave_one_out",
    "printed": 0.985,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (arXiv version)",
+   "where": "Appendix C.1 (arXiv version)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/min_leave_one_out",
    "printed": 0.882,
    "decimals": 3

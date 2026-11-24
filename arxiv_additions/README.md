@@ -1,6 +1,6 @@
 # Additions in the arXiv version
 
-The version of the paper prepared for arXiv revises the presentation of the NeurIPS 2026 proceedings version, corrects the task label of two runs and adds Appendix E. This directory holds the measurements behind Appendix E and a script that recomputes its numbers. The [paper result index](../docs/coverage.md) and its 41 targets continue to follow the proceedings version.
+The version of the paper prepared for arXiv revises the presentation of the NeurIPS 2026 proceedings version, corrects the task label of two runs and adds Appendix E. This directory holds the measurements behind the added analyses and a script that recomputes their numbers. The [paper result index](../docs/coverage.md) and its 41 targets continue to follow the proceedings version. The arXiv version reports the reset costs by donor checkpoint as Table 3 of its main text, so its Tables 4 to 16 are Tables 3 to 15 of the proceedings version (the targets `tab03` to `tab15`).
 
 ## Recompute Appendix E
 
@@ -11,15 +11,15 @@ python arxiv_additions/appendix_e.py --check
 python arxiv_additions/appendix_e.py --output outputs/appendix_e
 ```
 
-The first command verifies the data files against `appendix_e_data/manifest.json` and compares 198 recomputed values with those printed in the paper, listed in `appendix_e_data/expected.json`. The second writes `appendix_e.json`, `tab16.csv` and `tab17.csv`. Both run on CPU with the dependencies used for the saved figures and tables.
+The first command verifies the data files against `appendix_e_data/manifest.json` and compares 198 recomputed values with those printed in the paper, listed in `appendix_e_data/expected.json`. The second writes `appendix_e.json`, `kernel_comparison.csv` and `reset_costs_by_donor.csv`. Both run on CPU with the dependencies used for the saved figures and tables.
 
 | Paper result | Output key | Computed from |
 |---|---|---|
-| Table 16 and Appendix E.1: tangent-kernel and stiffness quantities | `E1_kernel_comparison` | `appendix_e_data/kernel_baselines` |
-| Table 17 and Appendix E.2: reset costs by donor checkpoint | `E2_reset_costs_by_donor` | Reset records of the 17 addition and multiplication runs in `results/reference` |
+| Table 17 and Appendix E.1: tangent-kernel and stiffness quantities | `E1_kernel_comparison` | `appendix_e_data/kernel_baselines` |
+| Table 3 and Appendix E.2: reset costs by donor checkpoint | `E2_reset_costs_by_donor` | Reset records of the 17 addition and multiplication runs in `results/reference` |
 | Appendix E.3: test accuracy at the MLP trough, unscaled scores | `E3_trough_and_scores` | Trajectories and accuracy logs of the 104 runs in `results/reference` |
 | Appendix E.3: answer sharing among neighbor pairs | `E3_answer_sharing` | `appendix_e_data/kernel_baselines` |
-| Table 9 and the cluster bootstrap with corrected labels | `relabeled_runs` | `results/reference` and `appendix_e_data/task_corrections.json` |
+| Table 10 and the cluster bootstrap with corrected labels | `relabeled_runs` | `results/reference` and `appendix_e_data/task_corrections.json` |
 
 ## Tangent-kernel and stiffness measurements
 
@@ -41,12 +41,12 @@ The gradient kinds are `trace` (all logits, through 16 random output projections
 
 The runs `2l_relu_add_s777` and `3l_relu_add_s777` are stored and listed as ReLU addition with seed 777. Their final models compute multiplication. They agree with a·b mod 113 on 99.55% and 100% of the 12,769 input pairs, and with a+b mod 113 on 0.88%, the chance level. We found this on 22 November 2026, after the proceedings version was final.
 
-The arXiv version differs from the proceedings version in two places.
+The arXiv version differs from the proceedings version in two places. The trajectory criteria by operation are Table 9 of the proceedings version and Table 10 of the arXiv version.
 
 | Result | Proceedings version | arXiv version |
 |---|---|---|
-| Table 9, addition (attention, MLP, joint) | 25/26, 26/26, 25/26 | 23/24, 24/24, 23/24 |
-| Table 9, multiplication | 25/27, 26/27, 24/27 | 27/29, 28/29, 26/29 |
+| Criteria by operation, addition (attention, MLP, joint) | 25/26, 26/26, 25/26 | 23/24, 24/24, 23/24 |
+| Criteria by operation, multiplication | 25/27, 26/27, 24/27 | 27/29, 28/29, 26/29 |
 | Attention criterion, cluster bootstrap interval | [0.851, 0.952] | [0.850, 0.952] |
 
 The cohort still has 104 runs. The counts by depth in Table 1, the one-layer results and the interventions, which use one-layer runs, are unchanged. Each of the two- and three-layer cohorts has two ReLU multiplication runs with seed 777 and no ReLU addition run with that seed. The relabeled runs grok at epochs 10,300 and 10,100 and the other two at 5,200 and 4,800, so they are separate trainings.
