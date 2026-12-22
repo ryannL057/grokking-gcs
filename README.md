@@ -8,7 +8,7 @@ How does a network move from memorizing examples to learning a reusable rule for
 
 Geometric Coherence Score (GCS) compares local responses across neighboring inputs, separately for attention and MLP outputs. It gives a retrospective view of training using a reference defined by the final model, without first reconstructing the learned algorithm.
 
-[Figures and tables](#reproduce-figures-and-tables) · [GCS and interventions](#measure-gcs-and-reset-a-component) · [Training](#train-a-model) · [Paper result index](docs/coverage.md)
+[GCS from scratch](examples/gcs_from_scratch.ipynb) · [Figures and tables](#reproduce-figures-and-tables) · [GCS and interventions](#measure-gcs-and-reset-a-component) · [Training](#train-a-model) · [Paper result index](docs/coverage.md)
 
 ![Attention and MLP coherence during grokking](docs/assets/overview.png)
 
@@ -40,7 +40,9 @@ Use `python scripts/reproduce.py --list` to find another result, then select it 
 
 ## Measure GCS and reset a component
 
-Install the model dependencies, then analyze the included GELU addition model:
+The [GCS notebook](examples/gcs_from_scratch.ipynb) computes the score from the raw weights in about 30 lines of PyTorch and runs the reset test below. To run it, you need only PyTorch, NumPy, Matplotlib and Jupyter.
+
+To use the package, install the model dependencies and analyze the included GELU addition model:
 
 ```bash
 python -m pip install -r requirements/models.txt
@@ -80,6 +82,10 @@ python scripts/train.py --run 1l_gelu_add_s42 --device cuda:0 \
 ```
 
 Named runs save checkpoints and compute GCS at the epochs specified in their manifests. The demo checks execution; full runs take substantially longer. The [experiment guide](docs/experiments.md) covers the training schedules, ablations and intervention protocols.
+
+## Code layout
+
+Start with [`gmn_tsa.py`](src/gcs/analysis/gmn_tsa.py), which turns a component's responses into its score. The reference graph is built in [`geometry.py`](src/gcs/analysis/geometry.py), and [`paths.py`](src/gcs/analysis/paths.py) defines the attention and MLP paths. `src/gcs/reproduce/` rebuilds the figures and tables from the saved results. More than half of the code is in `src/gcs/legacy/`, the original experiment scripts, which you need only to rerun those experiments.
 
 ## Data and reproducibility
 
