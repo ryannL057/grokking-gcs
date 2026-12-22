@@ -1,7 +1,7 @@
 # Frozen Direct-Jacobian Graph Baseline Protocol
 
 Frozen before the full computation on 2026-07-23. This protocol isolates the
-Reviewer 2 question: whether a graph built directly from cross-input
+following question: whether a graph built directly from cross-input
 path-Jacobian similarity performs as well as the submitted construction without
 using final-solution neighborhoods or local SVD directions.
 

@@ -319,7 +319,7 @@ def render_readme(summary_rows: list[dict[str, Any]], args: argparse.Namespace) 
         "The frozen primary remains `gcs_range`; the numerically larger secondary is supporting evidence rather than a replacement headline. "
         "This analysis addresses feature-definition matching, not causality, scalar-selector dominance, or stage-independent information. "
         "A later training-stage sensitivity attenuates the primary to 0.117 [-0.032, 0.272] with linear stage and 0.088 [-0.054, 0.215] with linear plus quadratic stage. "
-        "Reviewer-facing wording is therefore conditional residual association beyond the six named CKA/L2 summaries. "
+        "The supported wording is therefore conditional residual association beyond the six named CKA/L2 summaries. "
         "The accuracy rows remain secondary because the leave-one-run-out top-20 accuracy increment is negative. "
         "Overlapping windows are never treated as independent inferential units.",
         "",

@@ -37,7 +37,7 @@ Most CSV, JSON and NPZ files are copies of the original results. Training accura
 
 The input-source pilot files contain all 36 original trajectories and accuracy fields from 12 training logs. Their provenance file identifies the original inputs and generating scripts by hash. The reducer recomputes the grok anchors and path counts; historical directory strings join the exported records.
 
-`configs/archive_protocols` preserves small original protocol documents and cohort manifests at their historical relative paths. The NKd manifest has an added `run_manifest.paths.json` that binds its original root to the unchanged CSV's SHA-256; the loader uses this metadata to relocate paths. These documents may describe archived experiments outside the verified execution set; they do not broaden this repository's verification claims.
+`configs/archive_protocols` preserves small original protocol documents and cohort manifests at their historical relative paths. Five protocols have small wording edits that remove references to the review process; `export_provenance.json` keeps the SHA-256 of each original. The NKd manifest has an added `run_manifest.paths.json` that binds its original root to the unchanged CSV's SHA-256; the loader uses this metadata to relocate paths. These documents may describe archived experiments outside the verified execution set; they do not broaden this repository's verification claims.
 
 ## Recovered dimension and sample-size sweeps
 

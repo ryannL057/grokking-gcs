@@ -96,5 +96,5 @@ Under every branch, the exact-band availability denominator is 24, the
 11 overshoot references are sensitivity cases, and the experiment does not
 establish online prediction or behavior below 90% accuracy.
 
-All response-facing values require an independent reconstruction of reference
+All reported values require an independent reconstruction of reference
 selection, signature booleans, counts, and intervals.

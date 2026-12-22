@@ -116,7 +116,6 @@ claims. Eight runs cannot establish a depth effect.
 
 ## Reporting discipline
 
-Response-facing summaries require a separate reconstruction audit, as for P1,
-P2, and P3. The result is reported to Reviewer 5tW8 only if the hybrid
-question is raised, or as a correction if any frozen response text claims the
-hybrid reference is untested.
+Reported summaries require a separate reconstruction audit, as for P1, P2,
+and P3. The result is reported only if the hybrid question is raised, or as a
+correction if any frozen text claims the hybrid reference is untested.

@@ -77,7 +77,7 @@
     "source": "analysis/direct_jacobian_graph.py",
     "source_sha256": "7689b5374be2923c498ba614985d90819c2fde05e7b668f726dc0068d95a6135",
     "destination": "src/gcs/analysis/direct_jacobian_graph.py",
-    "changes": "Import namespace only; algorithm unchanged."
+    "changes": "Import namespace and docstring wording only; algorithm unchanged."
   },
   {
     "source": "analysis/direct_jacobian_sensitivity.py",

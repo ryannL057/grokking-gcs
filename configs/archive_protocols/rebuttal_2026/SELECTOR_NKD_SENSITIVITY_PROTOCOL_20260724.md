@@ -97,5 +97,5 @@ select a favorable \(N\), \(k\), or \(d\) after seeing a target.
 No branch supports hyperparameter invariance, optimality, or generalization
 beyond this fixed small-model cohort.
 
-All response-facing values require a separate reconstruction audit from raw
+All reported values require a separate reconstruction audit from raw
 trajectories and frozen targets.

@@ -2,7 +2,7 @@
 
 The submitted GCS construction compares sample-local tangent maps on a graph
 fixed by the final checkpoint.  This module implements the deliberately simpler
-Reviewer-2 baseline: probe every sample with the same random directions, build
+reference-free baseline: probe every sample with the same random directions, build
 a checkpoint-local graph from pairwise Jacobian-sketch similarity, and reuse
 the existing spectral aggregation.
 """

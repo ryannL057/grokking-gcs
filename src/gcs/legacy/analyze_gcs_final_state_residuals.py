@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Residual complementarity of GCS against final-state proximity baselines.
 
-This analysis answers a reviewer-facing question: if direct alignment to the
+This analysis answers one question: if direct alignment to the
 final state is already a strong retrospective locator, does attention-GCS still
 carry a distinct signal?
 

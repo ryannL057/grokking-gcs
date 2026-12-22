@@ -2,8 +2,7 @@
 """Auxiliary scalar baselines for the held-out workflow selector benchmark.
 
 The main GCS selector is a fixed-final-reference cross-input coherence
-diagnostic.  This script computes skeptical alternatives that a reviewer might
-ask about: distance to final weights, distance/similarity to final
+diagnostic.  This script computes simpler alternatives: distance to final weights, distance/similarity to final
 representations, and ordinary path-output scalar summaries.
 """
 

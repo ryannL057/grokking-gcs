@@ -80,4 +80,4 @@ No outcome supports coordinate invariance, absence of answer-class bias,
 hybrid-reference validation, or general layerwise routing. A hybrid reference
 is explicitly outside this pilot.
 
-All response-facing summaries require a separate reconstruction audit.
+All reported summaries require a separate reconstruction audit.

@@ -2300,8 +2300,8 @@
     },
     {
       "path": "configs/archive_protocols/rebuttal_2026/DIRECT_JACOBIAN_GRAPH_PROTOCOL_20260723.md",
-      "size": 3098,
-      "sha256": "6dd93c3724d9fcae5b139aa9537ed183d2f7077f77cefdfaed68284816f2d0d9",
+      "size": 3097,
+      "sha256": "d0be6fb367a105a75a3861d72a9c1845ab353755ecd701c2eaf6770cf917d183",
       "package": "configs"
     },
     {
@@ -2312,14 +2312,14 @@
     },
     {
       "path": "configs/archive_protocols/rebuttal_2026/EARLIER_LAYER_REFERENCE_PILOT_PROTOCOL_20260724.md",
-      "size": 3328,
-      "sha256": "78f384bc38243285fe768f4bc6fc7586376cd72a62c88f6e38817d9abd874dc0",
+      "size": 3321,
+      "sha256": "36d1279dbc33366a9f002ebbc71fb4579cc221385e98dbcfe2605b38b4dd9469",
       "package": "configs"
     },
     {
       "path": "configs/archive_protocols/rebuttal_2026/HYBRID_REFERENCE_PILOT_PROTOCOL_20260724.md",
-      "size": 5742,
-      "sha256": "b90951dceb7f27f936709c8236eefa8f13acefc54e36d63b788ebbd750467aae",
+      "size": 5709,
+      "sha256": "3fdfbf59a5bea704794a44f93504d33e1dace5ce00d77b805dad8b8588b86d03",
       "package": "configs"
     },
     {
@@ -2330,14 +2330,14 @@
     },
     {
       "path": "configs/archive_protocols/rebuttal_2026/NEAR_SOLVED_ENDPOINT_PROTOCOL_20260724.md",
-      "size": 4411,
-      "sha256": "9939b9517e84c3626b061a6d0f32008b1d93dae1d13d0814287a578ac98998ec",
+      "size": 4404,
+      "sha256": "b24b4b9ad51eb8dde43f45b50a57851e44c15436ae3019d96ba8a01c1f793a77",
       "package": "configs"
     },
     {
       "path": "configs/archive_protocols/rebuttal_2026/SELECTOR_NKD_SENSITIVITY_PROTOCOL_20260724.md",
-      "size": 4081,
-      "sha256": "e43d2a18935b7809d5812ed5c92f50dfe43e64ca1eb9c9b548b962f2fe293158",
+      "size": 4074,
+      "sha256": "f1ede2351cadd71b0f6825b5d00586ed11b5aac8d7d09f90f747680a7def31a0",
       "package": "configs"
     },
     {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Method-level sanity checks for the GCS statistic.
 
-This script produces three reviewer-facing checks:
+This script produces three checks:
 
 1. A synthetic shared-rule vs lookup-memorization toy coherence field.
 2. A reduced-cohort attention-path sensitivity analysis for diagonal/self-loop

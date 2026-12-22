@@ -2,7 +2,7 @@
 """Measure attention-output swap equivariance for runs listed in a manifest.
 
 This is the manifest-based companion to scripts/measure_equivariance.py.  It is
-used for rebuttal seed extensions whose runs are not registered in RUNS_1L.
+used for seed extensions whose runs are not registered in RUNS_1L.
 """
 
 from __future__ import annotations
