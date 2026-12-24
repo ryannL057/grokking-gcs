@@ -2,7 +2,7 @@
 """Parameter-gradient quantities for one run, on the checkpoints, inputs and reference used for its GCS.
 
 This script produced the files in ``arxiv_additions/appendix_e_data/kernel_baselines`` (Appendix E.1 of the
-arXiv version). It needs the model dependencies and a run's saved checkpoints, reference geometry
+unpublished extended draft). It needs the model dependencies and a run's saved checkpoints, reference geometry
 and GCS scores, which are not bundled. Place the run under ``<data-root>/<historical_directory>``
 as listed in ``manifests/primary_runs.json``.
 

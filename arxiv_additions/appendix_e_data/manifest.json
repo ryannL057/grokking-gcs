@@ -3,8 +3,8 @@
  "files": [
   {
    "path": "expected.json",
-   "size": 28030,
-   "sha256": "03b1a7e03db50954e6fff545ea6146bb1650e911895cd3ffee6b57e450938d09"
+   "size": 27988,
+   "sha256": "a7e74e657929d047ba9c23a6b8bd8b2e8acdedb62fb3ccb9967ce59adad455e9"
   },
   {
    "path": "kernel_baselines/1l_gelu_add_s123.json.gz",

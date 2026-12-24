@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the analyses added in the arXiv version (its Table 3 and Appendix E) and the two results it corrects.
+"""Recompute the extra analyses in the unpublished draft and compare stored and corrected task labels.
 
 Everything is computed from files in this repository: the measurements in
 ``arxiv_additions/appendix_e_data`` and the saved results in ``results/reference``.
@@ -8,7 +8,7 @@ Everything is computed from files in this repository: the measurements in
     python arxiv_additions/appendix_e.py --output outputs/appendix_e
 
 ``--check`` verifies the data files against their checksums and compares every
-recomputed number with the value printed in the paper (``appendix_e_data/expected.json``).
+recomputed number with its reference value (``appendix_e_data/expected.json``).
 """
 from __future__ import annotations
 
@@ -427,7 +427,7 @@ def _clean(value):
 
 def report(result: dict) -> str:
     kernel, donors = result['E1_kernel_comparison']['by_depth'], result['E2_reset_costs_by_donor']
-    lines = ['Table 17. Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
+    lines = ['Extended draft (unpublished)', 'Table 17. Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
              f"{'':28}{'1 layer':>14}{'2 layers':>14}{'3 layers':>14}"]
     for name, label in [('mlp_gcs', 'MLP GCS'), ('kernel_cosine', 'Kernel cosine'), ('stiffness_cosine', 'Stiffness cosine')]:
         cells = [f"{kernel[d][name]['recovery_at_grok']}/{kernel[d]['n']} / {kernel[d][name]['recovery_at_maximum']}/{kernel[d]['n']}"
@@ -446,14 +446,14 @@ def report(result: dict) -> str:
     lines += ['', f"Test accuracy at the MLP trough is at most 10% in {trough['test_accuracy_at_most_0.10']}/{trough['n']} runs "
                   f"(median {100 * trough['test_accuracy_median']:.1f}%).",
               f"Same-answer share of neighbor pairs, one-layer runs: median {100 * result['E3_answer_sharing']['one_layer']['median']:.1f}%.",
-              '', 'Table 10 (Table 9 of the proceedings version) with the two runs counted as multiplication (attention, MLP, joint):']
+              '', 'Corrected task counts for NeurIPS Table 9 (draft Table 10), in order of attention, MLP and joint']
     for task in ['add', 'sub', 'mul', 'div']:
         new, old = relabel['by_task_arxiv'][task], relabel['by_task_proceedings'][task]
         cell = lambda r: f"{r['attention_rise_fall']}/{r['n']}, {r['mlp_fall_recovery']}/{r['n']}, {r['joint']}/{r['n']}"
-        lines.append(f'  {task}: {cell(new)}' + ('' if new == old else f'   (proceedings version: {cell(old)})'))
+        lines.append(f'  {task}: {cell(new)}' + ('' if new == old else f'   (stored labels: {cell(old)})'))
     new, old = relabel['bootstrap_arxiv']['attention'], relabel['bootstrap_proceedings']['attention']
     lines.append(f"Attention criterion, cluster bootstrap: {new['fraction']:.3f} [{new['ci025']:.3f}, {new['ci975']:.3f}]"
-                 f"   (proceedings version: [{old['ci025']:.3f}, {old['ci975']:.3f}])")
+                 f"   (stored labels: [{old['ci025']:.3f}, {old['ci975']:.3f}])")
     return '\n'.join(lines)
 
 

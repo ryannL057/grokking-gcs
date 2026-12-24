@@ -60,6 +60,6 @@ The machine-readable [registry](../manifests/paper_map.json) gives input paths a
 | Grok-free circular-shift null rates | `app_selectors.grok_free.null_rates` |
 | 36 planned endpoints, p97 counterexample and downstream sites | `app_interventions.task_algebra` |
 
-Figure and table numbers, titles, pages and values follow the NeurIPS 2026 camera-ready PDF.
+Figure and table numbers, titles, pages and values follow the November 2026 NeurIPS camera-ready PDF.
 
-The version prepared for arXiv adds Table 3 (reset costs by donor checkpoint), Table 17 and the other numbers of Appendix E. `python arxiv_additions/appendix_e.py --check` recomputes them. Because of the added Table 3, Tables 4 to 16 of that version are Tables 3 to 15 here (`tab03` to `tab15`). That version also counts two runs stored as ReLU addition as multiplication, so its Table 10 differs from `tab09` in the addition and multiplication rows, and the lower end of its attention bootstrap interval differs from `app_robustness` by 0.001. See [additions in the arXiv version](../arxiv_additions/README.md).
+The [additional analyses](../arxiv_additions/README.md) use the numbering of an unpublished extended draft. Run `python arxiv_additions/appendix_e.py --check` to compare the [two task label corrections](../arxiv_additions/README.md#two-relabeled-runs) with `tab09` and `app_robustness`. The corrections affect the addition and multiplication rows and the lower bound of the attention interval.

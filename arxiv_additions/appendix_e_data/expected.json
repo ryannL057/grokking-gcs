@@ -1,5 +1,5 @@
 {
- "description": "Values as printed in the arXiv version of the paper. appendix_e.py --check recomputes each one. A numeric entry matches when the recomputed value, times scale if given, rounds to the printed value at the stated number of decimals; an at_most entry is an upper bound stated in the text.",
+ "description": "Reference values from the unpublished extended draft and the November 2026 NeurIPS manuscript. The check compares counts exactly, scales and rounds numeric entries to the stated precision and treats at_most entries as upper bounds.",
  "values": [
   {
    "where": "Table 17",
@@ -987,7 +987,7 @@
    "scale": 100
   },
   {
-   "where": "Table 10 (arXiv version)",
+   "where": "Table 10 (extended draft)",
    "key": "relabeled_runs/by_task_arxiv/add",
    "printed": {
     "n": 24,
@@ -997,7 +997,7 @@
    }
   },
   {
-   "where": "Table 10 (arXiv version)",
+   "where": "Table 10 (extended draft)",
    "key": "relabeled_runs/by_task_arxiv/sub",
    "printed": {
     "n": 25,
@@ -1007,7 +1007,7 @@
    }
   },
   {
-   "where": "Table 10 (arXiv version)",
+   "where": "Table 10 (extended draft)",
    "key": "relabeled_runs/by_task_arxiv/mul",
    "printed": {
     "n": 29,
@@ -1017,7 +1017,7 @@
    }
   },
   {
-   "where": "Table 10 (arXiv version)",
+   "where": "Table 10 (extended draft)",
    "key": "relabeled_runs/by_task_arxiv/div",
    "printed": {
     "n": 26,
@@ -1027,7 +1027,7 @@
    }
   },
   {
-   "where": "Table 9 (proceedings version)",
+   "where": "Table 9 (November manuscript)",
    "key": "relabeled_runs/by_task_proceedings/add",
    "printed": {
     "n": 26,
@@ -1037,7 +1037,7 @@
    }
   },
   {
-   "where": "Table 9 (proceedings version)",
+   "where": "Table 9 (November manuscript)",
    "key": "relabeled_runs/by_task_proceedings/sub",
    "printed": {
     "n": 25,
@@ -1047,7 +1047,7 @@
    }
   },
   {
-   "where": "Table 9 (proceedings version)",
+   "where": "Table 9 (November manuscript)",
    "key": "relabeled_runs/by_task_proceedings/mul",
    "printed": {
     "n": 27,
@@ -1057,7 +1057,7 @@
    }
   },
   {
-   "where": "Table 9 (proceedings version)",
+   "where": "Table 9 (November manuscript)",
    "key": "relabeled_runs/by_task_proceedings/div",
    "printed": {
     "n": 26,
@@ -1096,55 +1096,55 @@
    "at_most": 0.01
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/fraction",
    "printed": 0.99,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/ci025",
    "printed": 0.971,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/ci975",
    "printed": 1.0,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/fraction",
    "printed": 0.904,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/ci025",
    "printed": 0.85,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/ci975",
    "printed": 0.952,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/mlp/min_leave_one_out",
    "printed": 0.985,
    "decimals": 3
   },
   {
-   "where": "Appendix C.1 (arXiv version)",
+   "where": "Appendix C.1 (extended draft)",
    "key": "relabeled_runs/bootstrap_arxiv/attention/min_leave_one_out",
    "printed": 0.882,
    "decimals": 3
   },
   {
-   "where": "Section 3.2 (proceedings version)",
+   "where": "Section 3.2 (November manuscript)",
    "key": "relabeled_runs/bootstrap_proceedings/attention/ci025",
    "printed": 0.851,
    "decimals": 3

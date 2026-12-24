@@ -93,15 +93,15 @@ The saved results support 14 figures, 15 tables and eleven appendix analyses. Th
 
 One response-norm control remains incomplete: its historical summary is included, but the original 19,200 per-response values and generating code have not been located. The reported minimum of 0.135 is therefore not independently verified here. The full reproduction check reports **40 passed, one incomplete**. See [coverage and limitations](docs/known_gaps.md), [data provenance](docs/data.md), and the [verification record](verification/REPORT.md).
 
-## arXiv version
+## Additional analyses and corrected task labels
 
-The version of the paper prepared for arXiv adds analyses in its Table 3 and Appendix E. It compares MLP coherence with tangent-kernel and stiffness quantities on the same checkpoints, reports reset costs for six further donor checkpoints and gives the unscaled scores. Because Table 3 is new, Tables 4 to 16 of that version are Tables 3 to 15 of the result index above. [`arxiv_additions/`](arxiv_additions/README.md) holds the added measurements and recomputes these numbers:
+The [additional analyses](arxiv_additions/README.md) compare MLP coherence with tangent-kernel and stiffness measures, report reset costs at seven checkpoints and give the unscaled scores. The table and appendix numbers in that directory refer to an unpublished draft. We have not posted it to arXiv.
 
 ```bash
 python arxiv_additions/appendix_e.py --check
 ```
 
-That version also corrects the task label of two runs. The two- and three-layer runs stored as ReLU addition with seed 777 are multiplication runs, which changes two rows of the criteria by operation (Table 9 in the proceedings version, Table 10 in the arXiv version) and one interval bound. The result index above follows the proceedings version, and the [note on the two runs](arxiv_additions/README.md#two-relabeled-runs) lists both sets of values.
+Two runs stored as ReLU addition with seed 777 learned multiplication. The main reproduction commands follow the November 2026 NeurIPS manuscript. The command above reports both the original and corrected values for Table 9 and the attention bootstrap interval. [Details and run IDs](arxiv_additions/README.md#two-relabeled-runs).
 
 ## Open directions
 
@@ -118,4 +118,4 @@ Three questions remain open. First, what computation does the MLP acquire betwee
 }
 ```
 
-Code, configurations and documentation use [MIT](LICENSE). Numerical results and example weights use [CC BY 4.0](LICENSE-DATA); see [license scope](LICENSING.md) for details. We build on the MIT-licensed TransformerLens Grokking Demo and retain its notice. GrokAlign comparisons use our implementation of the cited method. Full credits are in [THIRD_PARTY.md](THIRD_PARTY.md).
+Code, configurations and documentation use [MIT](LICENSE). Numerical results and example weights use [CC BY 4.0](LICENSE-DATA); see [license scope](LICENSING.md) for details. We build on the MIT-licensed TransformerLens Grokking Demo and retain its notice. We implemented the centroid alignment measure from the GrokAlign paper. Full credits are in [THIRD_PARTY.md](THIRD_PARTY.md).

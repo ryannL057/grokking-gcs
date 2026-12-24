@@ -6,7 +6,7 @@ The repository contains the scientific code, experiment configurations, saved nu
 
 The Transformer backend is [TransformerLens 2.16.1](https://github.com/TransformerLensOrg/TransformerLens/tree/a634e5757cd2ae43add9beb492be7a2dfb443a30), with adapters for the paper's checkpoint names and axes, initialization, activations, LayerNorm placement, attention interpolation and hooks. The MLP variants use the same hook infrastructure.
 
-The Fourier implementation follows the [MIT-licensed Grokking Demo](https://github.com/TransformerLensOrg/TransformerLens/blob/a634e5757cd2ae43add9beb492be7a2dfb443a30/demos/Grokking_Demo.ipynb), with the paper's measurement conventions. The GrokAlign comparison uses our PyTorch implementation of centroid-gradient alignment. Its method citation is retained; no GrokAlign source checkout is required. See [third-party credits](../THIRD_PARTY.md) for the pinned sources and notices.
+The Fourier implementation follows the [MIT-licensed Grokking Demo](https://github.com/TransformerLensOrg/TransformerLens/blob/a634e5757cd2ae43add9beb492be7a2dfb443a30/demos/Grokking_Demo.ipynb), with the paper's measurement conventions. We implemented the centroid alignment measure from the GrokAlign paper in PyTorch. The comparison runs without the upstream source code. See [third-party credits](../THIRD_PARTY.md) for the pinned sources and notices.
 
 Compatibility checks include archived checkpoints and short training runs. They do not establish identical long-run optimization trajectories across hardware. The [verification record](../verification/REPORT.md) describes the checks performed.
 

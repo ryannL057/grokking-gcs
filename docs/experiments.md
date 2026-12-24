@@ -13,6 +13,8 @@ python scripts/train.py --run 1l_gelu_add_s42 --device cuda:0 \
 
 `--list` shows all 104 run IDs; `--dry-run` prints a run's configuration and checkpoint/GCS schedules. Named runs use the paper's integrated trainer, including post-training reference construction without an extra seed reset. In uninterrupted runs, multi-layer geometries are built in layer order and the canonical outputs measure the last block. The five-epoch `configs/demo.json` example provides a shorter execution check.
 
+Two reconstructed configurations, `2l_relu_add_s777` and `3l_relu_add_s777`, follow their stored task labels. Running them as written trains addition. The archived models learned multiplication. See [the task corrections](../arxiv_additions/README.md#two-relabeled-runs) before rerunning these experiments.
+
 For cohort experiments, place each run under `data/` followed by its `historical_directory` in `manifests/primary_runs.json`. This snippet prints the commands for all runs:
 
 ```python
@@ -48,7 +50,7 @@ Unless a command's help says otherwise, its input paths are relative to the data
 | Earlier-layer / hybrid | `run_earlier_layer_reference_pilot`, `run_hybrid_reference_pilot_20260724`, `evaluate_earlier_layer_reference_pilot` | Eight-run manifest and original protocol; preserve provenance checks |
 | Path and metric controls | `analyze_path_purity_controls`, `gcs_method_sanity_checks`, `recompute_gcs_aggregation_baselines` | Saved geometry and checkpoint trajectories; Procrustes uses the reviewed replicate-8 inputs |
 | Window selection | `measure_equivariance`, `compute_workflow_selector_aux_baselines`, `evaluate_workflow_selection_heldout` | Primary/extension weights and event caches; use 11-checkpoint windows |
-| Direct Jacobian / GrokAlign | `run_direct_jacobian_graph_baseline`, `evaluate_direct_jacobian_selector_sensitivity`, `systematic_grokalign_comparison --cache-only`, `evaluate_grokalign_selector_benchmark` | Direct-J trajectories / auxiliary metric caches / frozen selector protocol |
+| Direct Jacobian / centroid alignment | `run_direct_jacobian_graph_baseline`, `evaluate_direct_jacobian_selector_sensitivity`, `systematic_grokalign_comparison --cache-only`, `evaluate_grokalign_selector_benchmark` | Direct-J trajectories / auxiliary metric caches / frozen selector protocol |
 | NKd / grok-free timing | `run_gcs_nkd_selector_sensitivity`, `run_method_neutral_order_check_v2_20260726` | 23-run Direct-J manifest, geometry variants, auxiliary trajectories |
 | Reset / submodule / matched | `checkpoint_surgery_modular` | Final hosts and selected donors; 32 neuron subsets, eight closest-norm subsets |
 | Task algebra / sitewise symmetry | `measure_equivariance`, `analyze_swap_symmetry_sites`, `sitewise_temporal_symmetry_acquisition` | All 36 planned endpoints; explicit p97 checkpoint for the counterexample; 17-run temporal sites |
@@ -96,4 +98,4 @@ python scripts/freeze.py --arm VL \
 
 This command runs 12,400 updates. Other arms are `VV`, `LV`, `LL`, `0L`, `0V`, `0V_long`, `V_unfrozen`, and `L_attn_frozen`. Initialization arms require `--initial` with true pre-update weights. The output records the matched budget and frozen component; each branch starts with a fresh optimizer.
 
-For the GrokAlign table component, run `python scripts/experiment.py --data-root data systematic_grokalign_comparison --cache-only --device cuda:0` before `evaluate_grokalign_selector_benchmark`. It writes `data/experiments/grokalign_systematic/grokalign_all_runs.pkl` in the evaluator's expected schema. The adapter fails if a requested trajectory is missing or partial. The N ablation now builds one final-model reference per N, saves it as `geometry_N<N>.npz`, and reuses it across all checkpoints. Standalone legacy protocols explicitly use float64.
+For the centroid alignment comparison in Table 4, run `python scripts/experiment.py --data-root data systematic_grokalign_comparison --cache-only --device cuda:0` before `evaluate_grokalign_selector_benchmark`. It writes `data/experiments/grokalign_systematic/grokalign_all_runs.pkl` in the evaluator's expected schema. The adapter fails if a requested trajectory is missing or partial. The N ablation now builds one final-model reference per N, saves it as `geometry_N<N>.npz`, and reuses it across all checkpoints. Standalone legacy protocols explicitly use float64.
