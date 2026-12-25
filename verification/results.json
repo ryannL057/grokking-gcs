@@ -12,16 +12,15 @@
     "pytest": "8.4.2"
   },
   "tests": {
-    "local_passed": 110,
-    "local_seconds": 26.12,
+    "local_passed": 114,
+    "local_seconds": 26.73,
     "workflow": "../.github/workflows/verify.yml"
   },
   "reproduction": {
-    "passed": 40,
-    "incomplete": 1,
+    "passed": 41,
+    "incomplete": 0,
     "failed": 0,
-    "expected_exit_code": 1,
-    "incomplete_target": "gap_jvp_norms",
+    "expected_exit_code": 0,
     "report": "reproduction.json",
     "supplementary_checks": 198,
     "figure_and_table_pages_checked": 29,
@@ -45,9 +44,9 @@
     ]
   },
   "artifacts": {
-    "count": 525,
-    "bytes": 39188522,
-    "manifest_sha256": "0f467068583d761aa7a8640e848dadf0d51fef4296d43f67571bd39bc09e6a16"
+    "count": 530,
+    "bytes": 50454344,
+    "manifest_sha256": "1461574c0e1ef57fba467ba7f12ba18e31a04198e87f5342ad4570c2c2eaee47"
   },
   "examples": {
     "gcs": {
@@ -87,7 +86,7 @@
     }
   },
   "package": {
-    "wheel_sha256": "3a8fe78b5f4cc127f424832b55a74e6499f6a137584156df73935d6a7ab637d0",
+    "wheel_sha256": "322f4d1a926c189064a657071bd0feb62d2d61774e9509333c8c1db375f7fdf2",
     "noneditable_install_used": true
   },
   "prefix_checks": {
@@ -117,7 +116,24 @@
           0.027296118134019467
         ]
       }
-    }
+    },
+    "checked_at_commit": "bd6a4dd"
   },
-  "full_historical_training_and_intervention_cohorts_rerun": false
+  "full_historical_training_and_intervention_cohorts_rerun": false,
+  "response_norms": {
+    "count": 19200,
+    "minimum": 0.13548014212287704,
+    "below_1e-8": 0,
+    "below_1e-6": 0,
+    "original_arrays_recovered": false,
+    "max_abs_error_vs_autograd": 4.666489417104458e-12,
+    "all_archived_percentiles_match_with_historical_setting": true
+  },
+  "figure_12": {
+    "uniform_reference_alpha": 0,
+    "uniform_eval_alpha": 0,
+    "checkpoints": 100,
+    "max_abs_change": 0.3727868547626372,
+    "max_abs_difference_vs_autograd": 2.8421709430404007e-13
+  }
 }

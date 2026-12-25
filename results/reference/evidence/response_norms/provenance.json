@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "evidence_status": "historical_aggregate_only",
+  "schema_version": 2,
+  "evidence_status": "recomputed_from_reduced_checkpoints",
   "source": "latex_paper/artifacts/svd_stability/gcs_svd_stability_validation.json",
   "source_sha256": "abda4c5bc63864f7de1d31f2bb0fc0ff25ae6bfa64ee14ffae10e1f21054de8c",
   "source_bytes": 3848,
@@ -10,7 +10,7 @@
   },
   "original_per_response_values_located": false,
   "original_inline_dynamic_generator_located": false,
-  "independently_recomputed_in_this_release": false,
+  "independently_recomputed_in_this_release": true,
   "documented_settings": {
     "protocol": "fixed-geometry",
     "N": 200,
@@ -19,9 +19,81 @@
     "model_regimes": 4,
     "checkpoints_per_regime": 3
   },
-  "scope": "Preserves the reported historical aggregate. It does not independently verify the 19,200-vector count, the minimum 0.135, or the threshold counts.",
-  "source_paths": "Relative paths inside the summary describe the historical research workspace. The corresponding twelve weights and four geometries are not added to this release.",
+  "scope": "Independent reconstruction of the JVP norm and conditioning checks. No claim of recovering the original individual values or inline code.",
+  "source_paths": "Source paths refer to the research archive. The release includes numeric parameter subsets and fixed prompt and neighbor identities for the twelve checkpoints.",
   "cached_target": "gap_jvp_norms",
-  "cached_target_status": "incomplete",
-  "release_decision": "The first release treats this control as a disclosed reproduction limitation; recovering the original arrays is not a prerequisite for publishing the included code and results."
+  "cached_target_status": "verified_cached",
+  "sampling": "PyTorch CPU float64, seed 777. Permute 113 squared addition inputs, take the first 3830, initialize the corresponding model, then take the first 200 entries of a fresh permutation of that split. The exported indices specify the exact order.",
+  "checkpoint_sources": {
+    "tf_clock_relu_add": [
+      {
+        "epoch": 0,
+        "source": "checkpoints/1layer/ReLU/add/checkpoints/relu_epoch_00000.pth",
+        "sha256": "c0d004dcb935b318bb6824b8663a80e7e9a4a9be3ebbc095b4b27b289dd78305"
+      },
+      {
+        "epoch": 10000,
+        "source": "checkpoints/1layer/ReLU/add/checkpoints/relu_epoch_10000.pth",
+        "sha256": "c810f431e59bdc29d7cd220a7f86c492534254004c3e560d6cbe854a5c2bce25"
+      },
+      {
+        "epoch": 19999,
+        "source": "checkpoints/1layer/ReLU/add/checkpoints/relu_epoch_19999.pth",
+        "sha256": "0fb545975464ed4fa25492d2f8adf7c5b26f7341a44580fc3d45af93989dc5a3"
+      }
+    ],
+    "tf_pizza_silu_add": [
+      {
+        "epoch": 0,
+        "source": "checkpoints/pizza_silu_1layer_add_wd0.1/checkpoints/silu_epoch_00000.pth",
+        "sha256": "545401b48b5ee3723839c1e931e930df08791b93412b6475733c33174c601ed8"
+      },
+      {
+        "epoch": 10000,
+        "source": "checkpoints/pizza_silu_1layer_add_wd0.1/checkpoints/silu_epoch_10000.pth",
+        "sha256": "4f08179ee4de13eae6a05155fe1cb4970718d1ee18e8f33c835ec946c9b1d579"
+      },
+      {
+        "epoch": 19999,
+        "source": "checkpoints/pizza_silu_1layer_add_wd0.1/checkpoints/silu_epoch_19999.pth",
+        "sha256": "a9af1cee2d2f8ba6cc31ec4edae5a82777fa6904c9c648b0cb05a79cfe637a53"
+      }
+    ],
+    "mlp_embed_sum_relu_add_h128": [
+      {
+        "epoch": 0,
+        "source": "checkpoints/mlp_embed_sum/relu_1layer_add_h128/checkpoints/embed_sum_relu_epoch_00000.pth",
+        "sha256": "1dab7138c0abf6fc486d7692efbb96f8a229318b6cf23ef8821db8169d03fb6c"
+      },
+      {
+        "epoch": 7600,
+        "source": "checkpoints/mlp_embed_sum/relu_1layer_add_h128/checkpoints/embed_sum_relu_epoch_07600.pth",
+        "sha256": "21f71096507fc66871c219aa4ff5a74765dec64128c15db7ff40949f0c97f241"
+      },
+      {
+        "epoch": 14999,
+        "source": "checkpoints/mlp_embed_sum/relu_1layer_add_h128/checkpoints/embed_sum_relu_epoch_14999.pth",
+        "sha256": "8c55f4da5b5159b0707ca07df199f721416ab655b8b17f8a14f4f700525af689"
+      }
+    ],
+    "mlp_onehot_relu_add_h128": [
+      {
+        "epoch": 0,
+        "source": "checkpoints/mlp_onehot/relu_1layer_add_h128/checkpoints/onehot_relu_epoch_00000.pth",
+        "sha256": "d60f33a2ec594f62c9615dbcf2f98556ecf2854fe298faf6083136b8ea05ab71"
+      },
+      {
+        "epoch": 25000,
+        "source": "checkpoints/mlp_onehot/relu_1layer_add_h128/checkpoints/onehot_relu_epoch_25000.pth",
+        "sha256": "773f157dee195071776ab1d3b12df89544a5c04a853f1894d59798df171957ac"
+      },
+      {
+        "epoch": 49999,
+        "source": "checkpoints/mlp_onehot/relu_1layer_add_h128/checkpoints/onehot_relu_epoch_49999.pth",
+        "sha256": "b9ab7dadbb9ddeabe20e846ccbabca5a01f00abf9aec409caa1c01b863ed5d54"
+      }
+    ]
+  },
+  "export_details": "Each run NPZ contains prompts, step labels, the ordered non-self neighbors and the state-dict tensors needed for the JVPs. Input layers are final-only. Other tensors have a leading checkpoint axis. The SiLU run has a second neighbor array for the historical alpha=1 check.",
+  "independent_comparison": "reconstructed_autograd.npz contains new PyTorch autograd norms for each run, shape (3, 200, 8). The legacy_ key repeats only the SiLU model with alpha=1 for both reference and evaluation. The paper uses alpha=0 for that model."
 }

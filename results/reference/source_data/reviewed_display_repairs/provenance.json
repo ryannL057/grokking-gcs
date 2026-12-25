@@ -5,9 +5,35 @@
     "checkpoints/1layer/SiLU/add/training_metrics_final_geo_union.pkl": "9d6c6ce7414a20c95bbfce50230f0b2669bf4c9bc362c21d9d3e8ce539dc4bc9",
     "checkpoints/1layer/SiLU/add/training_metrics.pkl": "2c2ecc36f59a2435a2d3c89704e9792259624a05ab229c5998e3b92b1d6ed25f",
     "checkpoints/pizza_silu_1layer_add_wd0.1/training_metrics_final_geo.pkl": "059905101b7f525270b4747f346f9a81e0dd895c4ec436483f9c04412ae7999a",
-    "checkpoints/pizza_silu_1layer_add_wd0.1/training_metrics.pkl": "158ab801742240a4fd9054399f0bf894b8c87aa67b80d65286a8ad95c3d4df8f",
-    "uniform_full.jsonl": "7286f22f5faca08293835fd4b62097775dcc0066d32edb5a9847758e9cc16590"
+    "checkpoints/pizza_silu_1layer_add_wd0.1/training_metrics.pkl": "158ab801742240a4fd9054399f0bf894b8c87aa67b80d65286a8ad95c3d4df8f"
   },
   "processing": "Probe artists and original accuracy logs are retained. The probe axis includes all saved values.",
-  "processing_20261224": "Uniform attention, MLP and overall scores for Figure 12 use the edge union at 100 saved checkpoints of checkpoints/pizza_silu_1layer_add_wd0.1 with its saved final_geometry.pkl. The learned-attention trajectories and all accuracy values are unchanged. uniform_full.jsonl is the archived export of the new calculation."
+  "processing_20261224": "Figure 12 uses the original ordered prompts and the final uniform-attention model at epoch 19999 (alpha=0) for the reference and alpha=0 for all 100 evaluation checkpoints. The earlier loader created a reference with alpha=1. Only the three uniform GCS series changed. Both accuracy series for each model and the learned-attention scores are unchanged.",
+  "uniform_reference": {
+    "model": "tf_pizza_silu_add",
+    "N": 200,
+    "k": 15,
+    "d": 8,
+    "edges": "union",
+    "response_norm_floor": 1e-08,
+    "epochs": "0 to 19800 in steps of 200",
+    "scores_sha256": "c2831d417f6d2e8d4e1cd3607c25fdbd16c1e8b60833dc8909b78ec3bec2d66e",
+    "comparison_with_previous_reference": {
+      "uniform_attention": {
+        "max_abs_delta": 0.34441171238904644,
+        "min": 66.69695425131962,
+        "max": 68.99788304883862
+      },
+      "uniform_mlp": {
+        "max_abs_delta": 0.3727868547626372,
+        "min": 53.813278046229925,
+        "max": 67.47368293679949
+      },
+      "uniform_overall": {
+        "max_abs_delta": 0.2783319761920495,
+        "min": 55.61725898781327,
+        "max": 67.32006842217956
+      }
+    }
+  }
 }

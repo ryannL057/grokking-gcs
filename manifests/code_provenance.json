@@ -40,7 +40,7 @@
     "source": "analysis/geometry.py",
     "source_sha256": "61829457c194746c78624a2dc414ff328903f44c3e2dc4d138b7795f67801f2e",
     "destination": "src/gcs/analysis/geometry.py",
-    "changes": "Package imports. Allow explicit ordered training indices for archived references."
+    "changes": "Package imports. Allow explicit ordered training indices for archived references. Exclude each sample by index when neighbors have identical states."
   },
   {
     "source": "analysis/paths.py",

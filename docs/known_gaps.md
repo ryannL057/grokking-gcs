@@ -1,12 +1,12 @@
 # Reproduction coverage and limitations
 
-The saved results support 40 figure, table and appendix-analysis targets. One additional control remains incomplete. The [result index](coverage.md) lists each target; the [reproduction guide](reproduction.md) explains what its command calculates.
+The [result index](coverage.md) covers 41 targets. All run from the bundled files. The [reproduction guide](reproduction.md) explains what each command calculates.
 
 ## Response norms
 
-The original 19,200 per-response values and inline generating code for the reported minimum norm of 0.135 have not been located. We include the unchanged [historical summary and provenance](../results/reference/evidence/response_norms/provenance.json), but cannot independently recompute its minimum or threshold counts from this release.
+The original per-response arrays and inline code have not been located. We reconstructed the measurement from twelve checkpoints and the sampling order. The [historical summary](../results/reference/evidence/response_norms/historical_summary.json) gives enough precision to check the four sets of condition statistics, twelve first percentiles, threshold counts and global minimum. It cannot establish exact identity with every original value.
 
-The summary records four model regimes, three checkpoints per regime, and fixed geometry with N=200, k=15 and d=8. Those twelve weights and four geometries remain in the research archive and are not bundled. The summary's checksum verifies the file's integrity; it does not verify the original calculation. Accordingly, `gap_jvp_norms` stays `incomplete`, and the full check reports 40 passed, one incomplete and zero failed.
+The historical SiLU statistics agree with a loader that used learned attention (α=1) for both the reference and JVPs. Using the trained setting (α=0) changes its middle first percentile from 7.43 to 7.41. Both calculations give a minimum of 0.135 and zero norms below 1e-6. These checks concern final-token block outputs and standalone MLP logits. They give no lower bound on attention-only norms. See [reconstruction details](data.md#reconstructing-response-norms).
 
 ## Precision and reference choice
 

@@ -12,7 +12,7 @@ Compatibility checks include archived checkpoints and short training runs. They 
 
 ## Included research results
 
-The bundled inputs support 40 figure, table and appendix-analysis targets. The response-norm control includes its historical summary, but remains incomplete because its original individual values and generating code are unavailable. The [coverage notes](known_gaps.md) describe this and the other saved-record limits.
+All 41 figure, table and appendix targets run offline. The response-norm analysis includes numerical subsets of twelve checkpoints and an independent automatic differentiation check. See the [coverage notes](known_gaps.md) for the limits of each reconstruction.
 
 Three example checkpoints are included. Larger checkpoint studies require training the relevant configurations or supplying the required weights. The full historical checkpoint collection is not part of this distribution.
 

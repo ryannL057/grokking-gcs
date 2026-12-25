@@ -46,8 +46,8 @@
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/provenance.json",
-    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_neurips_funding_ack_20261104/manuscript_source/source_data/reviewed_display_repairs/provenance.json",
-    "source_sha256": "e13adf1e1e89f45d7191cd1cb055639398ecb37be6765a5529dacb12f74e8580",
+    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_response_norms_20261224/manuscript_source/source_data/reviewed_display_repairs/provenance.json",
+    "source_sha256": "bf5171c2437db780d4175a056b9a19e0fc7e3056e8e1add10c7d9b8a90c19fd3",
     "processing": "December update records the uniform-attention rescoring and its archived input digest."
   },
   {
@@ -57,8 +57,8 @@
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/attention_controls.npz",
-    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_verified_scoring_20261224/manuscript_source/source_data/reviewed_display_repairs/attention_controls.npz",
-    "source_sha256": "302873c701ff52afccb23607528f1b3e9ed7a04b20702a408757c30151a9f629"
+    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_response_norms_20261224/manuscript_source/source_data/reviewed_display_repairs/attention_controls.npz",
+    "source_sha256": "c2831d417f6d2e8d4e1cd3607c25fdbd16c1e8b60833dc8909b78ec3bec2d66e"
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/probe_aggregate.csv",

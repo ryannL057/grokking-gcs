@@ -131,12 +131,11 @@ def build_knn_graph(X_sample, k=15, normalize=False):
         norms = np.linalg.norm(X_np, axis=1, keepdims=True)
         X_np = X_np / (norms + 1e-8)
 
-    nn_finder = NearestNeighbors(n_neighbors=k + 1, algorithm='auto', metric='euclidean')
-    nn_finder.fit(X_np)
-    distances, indices = nn_finder.kneighbors(X_np)  # (200, 16), (200, 16)
-
-    # Exclude self
-    return indices[:, 1:], distances[:, 1:]  # (200, 15)
+    # Query the fitted set by index. Identical states (e.g. operand swaps)
+    # can otherwise precede the query itself in a zero-distance tie.
+    nn_finder = NearestNeighbors(n_neighbors=k, metric="euclidean").fit(X_np)
+    distances, indices = nn_finder.kneighbors()
+    return indices, distances
 
 
 def diagnose_knn_metric(X_sample, k=15):

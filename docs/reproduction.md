@@ -17,7 +17,7 @@ To check every registered result:
 python scripts/reproduce.py --all --output outputs/paper
 ```
 
-The expected outcome is **40 passed, one incomplete**. The response-norm control lacks its original inputs, so this full check returns exit code `1`. Commands selecting only supported targets return `0` when successful. See [coverage and limitations](known_gaps.md) for the missing material.
+With the bundled inputs, `--all` reports **41 passed** and returns exit code `0`. See [coverage and limitations](known_gaps.md) for what the checks establish.
 
 ## What is recalculated
 
@@ -39,7 +39,8 @@ These commands use saved trajectories, measurements or metadata. The calculation
 | Other reference/scope pilots | Aggregates saved per-run measurements and flags; does not recompute every Jacobian |
 | Input-source pilot | Recomputes grok anchors and path counts from 36 recovered trajectories and 12 training-accuracy logs in `app_reference_variants` |
 | Neighbor-label audit | Recomputes means and enrichment ratios from 11,490 original per-input fractions; uses the labeled saved random baseline |
-| Uniform-attention control | Summarizes eight runs from their actual accuracy and GCS logs; exposes different horizons and missing early logs |
+| Uniform-attention control | Summarizes eight runs from their actual accuracy and GCS logs, including differing horizons and missing early logs |
+| Response norms | Reconstructs reference states and directions from reduced weights, computes 19,200 JVP norms and checks every value against automatic differentiation |
 | Tables 5/7 | Exports recorded configuration and timing metadata; does not benchmark the current machine |
 
 The order statistic is recomputed from all 104 trajectories. Its order-null comparison uses the saved summary because individual draws were not retained. Reference-variant reports give each path's positive count and their intersection separately.
@@ -65,14 +66,22 @@ These commands evaluate the criteria on [saved checkpoint scores](data.md#refere
 
 Figures 6–8 replot the original curves on new canvases. Their typography and image dimensions differ from the manuscript rasters. Replot the dimension and sample-size sweeps with `python scripts/reproduce.py --target fig06 --target fig07 --output outputs/ablations`. Each figure is saved as PDF, PNG and SVG. The original arrays and conversion records are bundled in `results/reference/evidence/ablations`.
 
-Check the neighbor-label and uniform-attention records with:
+To examine the response norms, run
+
+```bash
+python scripts/reproduce.py --target gap_jvp_norms --output outputs/norms
+```
+
+In `gap_jvp_norms.json`, `paper` summarizes the four models, `runs` gives the three checkpoints per model and `historical_check` explains the effect of the earlier SiLU attention setting. The [input description](data.md#reconstructing-response-norms) gives the exact sampling and measurement conventions.
+
+To check the neighbor-label and uniform-attention records, run
 
 ```bash
 python scripts/reproduce.py --target gap_reference_sampling \
   --target gap_uniform_factorial --output outputs/recovered-controls
 ```
 
-Both commands return exit code `0` when successful; the `gap_` names are retained for compatibility. The neighbor report separates recomputed per-input means from the saved random baseline. The uniform-attention report lists each run's configured horizon, last checkpoint, accuracy and GCS intervals, and threshold observations. For logs that begin above 0.95, `threshold_status` is `left_censored` and `threshold_epoch` is null: the original crossing time is unknown.
+The `gap_` names are retained for compatibility. The neighbor report separates recomputed per-input means from the saved random baseline. The uniform-attention report lists the configured horizon, last checkpoint, accuracy and GCS intervals, and threshold observations for each run. When a log begins above 0.95, `threshold_status` is `left_censored` and `threshold_epoch` is null because the original crossing time is unknown.
 
 ## Resetting and freezing attention
 
@@ -90,7 +99,7 @@ python scripts/reproduce.py --target tab15 --target tab03 --output outputs/reset
 
 Table 12 exports the unrounded accuracy endpoints. For the CKA window, `0.9423873424530028 - 0.1315583437681198 = 0.810828998684883`, or 0.81 to two decimal places.
 
-Each run writes `report.json` with per-target status, output hashes and elapsed time. `passed` means the calculation listed above completed successfully. Missing inputs are marked `incomplete`; corrupt inputs or runtime errors are marked `failed`. Either gives a nonzero process exit code. Model analysis and new training are separate steps, described below and in the [experiment guide](experiments.md).
+Each run writes `report.json` with per-target status, output hashes and elapsed time. A `passed` result means the listed calculation completed successfully. Missing or corrupt bundled files and runtime errors produce `failed` and a nonzero exit code. The registry reserves `incomplete` for unavailable source material. Model analysis and new training are separate steps, described below and in the [experiment guide](experiments.md).
 
 ## Analyze a checkpoint
 

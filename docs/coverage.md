@@ -2,7 +2,7 @@
 
 Choose an ID below and run `python scripts/reproduce.py --target ID --output outputs/ID`. Use a new output directory for each run. These commands work from the bundled results; the [reproduction guide](reproduction.md#what-is-recalculated) explains each calculation.
 
-Forty targets are supported. The response-norm control remains incomplete: its historical summary is included, but the original per-response values and generating code are unavailable. See [coverage and limitations](known_gaps.md).
+All 41 registered targets run from the bundled files. The [coverage notes](known_gaps.md) distinguish checkpoint calculations from summaries of saved results.
 
 | ID | Paper result | Evidence level | Status |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Forty targets are supported. The response-norm control remains incomplete: its h
 | `fig09` | Removing the derivative through attention | numeric recomputation | passed |
 | `fig10` | MLP trajectories by activation | numeric recomputation | passed |
 | `fig11` | Attention trajectories by task | numeric recomputation | passed |
-| `fig12` | MLP coherence recovery with learned or uniform attention | numeric recomputation | passed |
+| `fig12` | MLP coherence recovery with learned or uniform attention | Redraw from saved scores with the corrected uniform reference | passed |
 | `fig13` | Attention patterns at five checkpoints | numeric recomputation | passed |
 | `fig14` | Parameter-count-matched MLP resets for each run | numeric recomputation | passed |
 | `tab01` | Attention and MLP trajectory counts across model depths | numeric recomputation | passed |
@@ -44,7 +44,7 @@ Forty targets are supported. The response-norm control remains incomplete: its h
 | `app_interventions` | Recovery, alternative donors, reverse-patching gap closure and nine fixed-component arms | numeric recomputation | passed |
 | `app_uniform_graphs` | Uniform edge-weight sweeps over 35 saved graphs | numeric recomputation | passed |
 | `app_reference_variants` | Input-source, other-task, shuffled, earlier-layer and hybrid reference controls | aggregate per run metrics | passed |
-| `gap_jvp_norms` | 19,200 response-norm audit | missing original inputs | incomplete |
+| `gap_jvp_norms` | 19,200 response-norm audit | Fixed-reference JVPs from 12 reduced checkpoints, compared with automatic differentiation | passed |
 | `gap_reference_sampling` | Reference-neighbor label enrichment | means from 11,490 saved per-input fractions; archived random baseline | passed |
 | `gap_uniform_factorial` | Uniform-attention factorial control | eight runs; accuracy/GCS summaries with actual horizons and partial-log flags | passed |
 

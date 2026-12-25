@@ -95,9 +95,9 @@ Start with [`gmn_tsa.py`](src/gcs/analysis/gmn_tsa.py), which turns a component'
 
 ## Data and reproducibility
 
-The saved results support 14 figures, 15 tables and eleven appendix analyses. The 104 training configurations include 87 saved configs and 17 reconstructed from model metadata and paper settings. The full historical training cohort was not rerun when preparing this repository, and its roughly 45 GiB of checkpoints are not bundled.
+The bundled data support 14 figures, 15 tables and 12 appendix analyses. Of 104 training configurations, 87 were saved and 17 were reconstructed from model metadata and paper settings. The full training cohort was not rerun for this release. Its roughly 45 GiB of checkpoints are not bundled.
 
-One response-norm control remains incomplete: its historical summary is included, but the original 19,200 per-response values and generating code have not been located. The reported minimum of 0.135 is therefore not independently verified here. The full reproduction check reports **40 passed, one incomplete**. See [coverage and limitations](docs/known_gaps.md), [data provenance](docs/data.md), and the [verification record](verification/REPORT.md).
+All **41 checks** pass with the included files. The [response-norm check](docs/data.md#reconstructing-response-norms) recomputes 19,200 values from checkpoint parameters and recovers the reported minimum of 0.135. See [coverage and limitations](docs/known_gaps.md), [data provenance](docs/data.md), and the [verification record](verification/REPORT.md).
 
 ## Additional analyses and corrected task labels
 

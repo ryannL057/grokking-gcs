@@ -240,12 +240,13 @@
       ],
       "title": "MLP coherence recovery with learned or uniform attention",
       "inputs": [
-        "results/reference/source_data/reviewed_display_repairs/attention_controls.npz"
+        "results/reference/source_data/reviewed_display_repairs/attention_controls.npz",
+        "results/reference/source_data/reviewed_display_repairs/provenance.json"
       ],
       "status": "verified_cached",
       "command": "python scripts/reproduce.py --target fig12 --output outputs/fig12",
-      "cached_level": "numeric_recomputation",
-      "checkpoint_availability": "Representative example only; full historical weights require regeneration",
+      "cached_level": "Redraw from saved scores. The uniform series uses alpha=0 for both reference and evaluation.",
+      "checkpoint_availability": "Three reduced uniform-model checkpoints are bundled for the norm check. The full curve uses 100 saved score triples.",
       "training_status": "Full cohort not rerun during packaging"
     },
     {
@@ -1194,12 +1195,21 @@
     },
     {
       "id": "gap_jvp_norms",
-      "kind": "appendix_gap",
+      "kind": "appendix_analysis",
       "title": "19,200 response-norm audit",
-      "status": "missing_original_input",
-      "inputs": [],
-      "gap": "Original per-response arrays and exact generating protocol have not been located; the reported minimum 0.135 is not independently verified here.",
-      "command": "See docs/known_gaps.md"
+      "status": "verified_cached",
+      "inputs": [
+        "results/reference/evidence/response_norms/historical_summary.json",
+        "results/reference/evidence/response_norms/mlp_embed_sum_relu_add_h128.npz",
+        "results/reference/evidence/response_norms/mlp_onehot_relu_add_h128.npz",
+        "results/reference/evidence/response_norms/provenance.json",
+        "results/reference/evidence/response_norms/reconstructed_autograd.npz",
+        "results/reference/evidence/response_norms/tf_clock_relu_add.npz",
+        "results/reference/evidence/response_norms/tf_pizza_silu_add.npz"
+      ],
+      "command": "python scripts/reproduce.py --target gap_jvp_norms --output outputs/gap_jvp_norms",
+      "cached_level": "Recompute SVD bases and all JVP norms from reduced checkpoint tensors. Compare with independent automatic differentiation and the archived aggregate.",
+      "training_status": "Independent reconstruction from twelve checkpoints. No training required."
     },
     {
       "id": "gap_reference_sampling",

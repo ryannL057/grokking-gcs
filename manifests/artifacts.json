@@ -974,8 +974,8 @@
     },
     {
       "path": "results/reference/source_data/reviewed_display_repairs/attention_controls.npz",
-      "size": 17334,
-      "sha256": "302873c701ff52afccb23607528f1b3e9ed7a04b20702a408757c30151a9f629",
+      "size": 10093,
+      "sha256": "c2831d417f6d2e8d4e1cd3607c25fdbd16c1e8b60833dc8909b78ec3bec2d66e",
       "package": "results"
     },
     {
@@ -992,8 +992,8 @@
     },
     {
       "path": "results/reference/source_data/reviewed_display_repairs/provenance.json",
-      "size": 1447,
-      "sha256": "58a5cec6562c3c4b9c4c84ec74ccddc676b42f8344de2b494f140fa0bebf1a5a",
+      "size": 2173,
+      "sha256": "bf5171c2437db780d4175a056b9a19e0fc7e3056e8e1add10c7d9b8a90c19fd3",
       "package": "results"
     },
     {
@@ -3110,8 +3110,8 @@
     },
     {
       "path": "results/reference/evidence/response_norms/provenance.json",
-      "size": 1312,
-      "sha256": "96ae61c093e68d5b37eabbdccf1fb663e67d563f00a06ce611f526c22948800a",
+      "size": 4775,
+      "sha256": "1d486bfcf1bb377cf1c2912653d0ae7d4e546216e89b33d722d687652044669f",
       "package": "results"
     },
     {
@@ -3149,6 +3149,36 @@
       "size": 121001,
       "sha256": "e2f5d7f7613cdf17cf054cc9fdc0ad608841234af47f125184cccb36e105b887",
       "package": "configs"
+    },
+    {
+      "path": "results/reference/evidence/response_norms/mlp_embed_sum_relu_add_h128.npz",
+      "size": 832580,
+      "sha256": "4a133c7e7c6e972967a9ceb8e430b1710a9be54532325882d6806d62a8a65a5a",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/response_norms/mlp_onehot_relu_add_h128.npz",
+      "size": 934854,
+      "sha256": "41d91b5507ce22840d0d488f675a2cab99986d534056ee240932007bc96b86e9",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/response_norms/reconstructed_autograd.npz",
+      "size": 180736,
+      "sha256": "a1ce56ffa75eb5bf7bfee555cd650da0b0c9ea1688e6d21f7c6cece0aed2bc97",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/response_norms/tf_clock_relu_add.npz",
+      "size": 4658733,
+      "sha256": "6f53602af3bc8314ea63d434281022a6d518d4899ac32170ec534456fadb907d",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/response_norms/tf_pizza_silu_add.npz",
+      "size": 4661971,
+      "sha256": "e51f53cb05a26157d677d7bd2f37989ead6739f8f405f5ded37d7f5af4da342e",
+      "package": "results"
     }
   ]
 }

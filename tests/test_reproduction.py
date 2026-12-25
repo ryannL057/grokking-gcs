@@ -85,7 +85,13 @@ def test_missing_original_cannot_report_success_or_emit_a_fake_figure(tmp_path):
     import json
     from gcs.reproduce.cli import main
     out=tmp_path/'missing'
-    assert main(ROOT,['--target','gap_jvp_norms','--output',str(out)])==1
+    (tmp_path / 'manifests').mkdir()
+    manifest = {'paper': 'fixture', 'targets': [{
+        'id': 'missing', 'title': 'Missing data', 'status': 'missing_original_input',
+        'gap': 'No archived measurement',
+    }]}
+    (tmp_path / 'manifests/paper_map.json').write_text(json.dumps(manifest))
+    assert main(tmp_path,['--target','missing','--output',str(out)]) == 1
     report=json.loads((out/'report.json').read_text())
     assert report['complete'] is False
     assert report['targets'][0]['status']=='incomplete'

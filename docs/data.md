@@ -2,7 +2,7 @@
 
 Modular-arithmetic inputs and labels are generated from the chosen operation and modulus. Finite-group tasks use the included group utilities. Neither requires an external dataset download.
 
-Saved results are in `results/reference/` (about 28 MiB). The three example checkpoints, geometry and metadata are in `examples/checkpoints/` (about 7.24 MiB). The [artifact manifest](../manifests/artifacts.json) records their exact sizes and SHA-256 checksums. Run `python scripts/verify_artifacts.py` to check the bundle.
+Saved results are in `results/reference/` (about 40 MiB). The three example checkpoints, geometry and metadata are in `examples/checkpoints/` (about 7.24 MiB). The [artifact manifest](../manifests/artifacts.json) records their exact sizes and SHA-256 checksums. Run `python scripts/verify_artifacts.py` to check the bundle.
 
 Measurements for the [additional analyses](../arxiv_additions/README.md) are in `arxiv_additions/appendix_e_data/` (about 7 MiB). They have their own checksum manifest, which `python arxiv_additions/appendix_e.py --check` verifies.
 
@@ -23,7 +23,8 @@ Write new experiments under `data/` and generated figures or reports under `outp
 | Fourier 5 | `evidence/fourier/0..4` | Includes the extended SiLU/add/seed-123 run, which is not a primary/intervention run |
 | Input-source pilot 12 × 3 | `evidence/prompt_sources` | Complete train/test/full-grid GCS trajectories, with per-run accuracy logs for the grok anchors |
 | Neighbor-label audit 3 | `evidence/reference_neighbors` | ReLU/GeLU/SiLU addition seed 777; 3,830 per-input fractions per model and saved random baselines |
-| Uniform-attention control 8 | `evidence/uniform_factorial` | Four seed-777 figure runs plus four targeted extensions; actual accuracy/GCS schedules and continuation metadata |
+| Uniform-attention control 8 | `evidence/uniform_factorial` | Four seed-777 figure runs plus four targeted extensions with actual schedules and continuation metadata |
+| Response norms | `evidence/response_norms` | Two Transformers and two standalone MLPs, three checkpoints per model and 1,600 responses per checkpoint |
 | SiLU dimension/sample-size sweeps | `evidence/ablations` | Original Figure 6/7 trajectories, with six dimension settings and five sample sizes |
 | Architecture/group pilots | `evidence/narrative` | Separate LayerNorm, S5, cyclic, and dihedral cohorts |
 
@@ -62,11 +63,18 @@ The uniform/wd=1 seed-42/123 configs specify 30k epochs, while their continuatio
 
 The four JSON files preserve the selected original fields and their provenance. The original PKLs remain in the research archive; the reproduction commands read the bundled JSON.
 
-## Historical response-norm summary
+## Reconstructing response norms
 
 The [response-norm summary](../results/reference/evidence/response_norms/historical_summary.json) is a byte-for-byte copy of the archived report for four model regimes at three checkpoints each. It records fixed geometry with N=200/k=15/d=8 and the historical aggregate of 19,200 responses, minimum 0.135 and threshold counts. The [provenance record](../results/reference/evidence/response_norms/provenance.json) identifies the source and its checksum.
 
-The original per-response arrays and inline dynamic execution code have not been located. This release preserves the reported aggregate without independently recomputing it. File-integrity verification does not establish numerical reproducibility; `gap_jvp_norms` remains incomplete. Source paths describe the original workspace, and the twelve weights and four geometries are not bundled here. This auxiliary control is a documented limitation of the first release.
+The original inline code and individual responses have not been located. The four run files contain reduced checkpoint tensors and exact sample and neighbor indices. The source hashes identify the available checkpoints, including later MLP replay files. The [NumPy implementation](../src/gcs/reproduce/response_norms.py) rebuilds the following calculation.
+
+1. On CPU, seed PyTorch with 777 and take the first 3,830 entries of a permutation of the 113 × 113 addition grid. Initialize the model in float64 before drawing 200 training prompts without replacement. The two MLP references saved after later training runs use different draws.
+2. Build final reference states from the last-token residual after the Transformer block, the hidden ReLU layer for the embedding-sum MLP, or the projected ReLU input for the one-hot MLP. Check the 15 supplied neighbors against Euclidean distances. Exclude the query by index, including when swapped operands have equal representations. Take the first eight right singular vectors of the displacements from each query.
+3. Hold those directions and the final input embeddings or projections fixed. For the Transformers, add the checkpoint-specific positional embedding and perturb only the final token. Take the JVP of its full block output. For the standalone MLPs, differentiate logits from the summed embeddings or projected inputs.
+4. Compare the resulting norms with `reconstructed_autograd.npz`, an independent PyTorch calculation. Each run has shape (3, 200, 8). The separate `legacy_` entry changes only the SiLU Transformer to α=1 for both the reference and scoring. It is excluded from the count of 19,200.
+
+With the trained setting (α=0) the SiLU first percentile at epoch 10,000 is 7.41. The α=1 reconstruction gives the archived 7.43 and matches all twelve historical first percentiles to two decimals. The global minimum in either calculation is 0.1354801421 in the one-hot MLP at initialization. No norm falls below 1e-8 or 1e-6.
 
 ## Adding new results
 
@@ -87,7 +95,9 @@ The [checkpoint comparisons](../results/reference/evidence/revision/) use run ID
 | `controls.csv` | Earlier and union scores from the last block of all five full controls. The historical decisions in `evidence/narrative/non_grok.csv` use the first block for two runs. |
 | `s5.csv` | Two sets of scores and the grokking anchor for the five S5 runs reaching the criterion, 250 checkpoints each |
 
-Figure 3c uses `coherence_norm` for resets of the four attention matrices or of the MLP. The extra column `attn_pos_coherence_norm` records a different intervention that includes positional embeddings. Figure 12 uses the edge union for the three uniform-attention curves. The [provenance file](../results/reference/source_data/reviewed_display_repairs/provenance.json) identifies the score export.
+Figure 3c uses `coherence_norm` for resets of the four attention matrices or of the MLP. The extra column `attn_pos_coherence_norm` records a different intervention that includes positional embeddings.
+
+Figure 12 uses α=0 for the uniform model at the final reference epoch (19,999) and at all 100 plotted checkpoints. Its previous reference used α=1. With the same 200 ordered prompts, the corrected edge-union scores change by at most 0.373 points. The learned model and all accuracies are unchanged. The figure command redraws these saved series. The [provenance file](../results/reference/source_data/reviewed_display_repairs/provenance.json) records the change for each path. The separate eight-run factorial report summarizes its archived logs.
 
 ## Manuscript version
 

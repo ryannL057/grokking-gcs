@@ -126,19 +126,33 @@ def test_uniform_rejects_incomplete_cohorts_and_malformed_curves(tmp_path, damag
         controls().uniform_factorial(tmp_path)
 
 
-def test_cli_runs_recovered_controls_but_keeps_response_norms_incomplete(tmp_path):
+def test_cli_runs_three_recovered_controls(tmp_path):
     from gcs.reproduce.cli import main
     out = tmp_path / "controls"
-    assert main(ROOT, ["--target", "gap_reference_sampling", "--target", "gap_uniform_factorial", "--output", str(out)]) == 0
+    assert main(ROOT, ["--target", "gap_reference_sampling", "--target", "gap_uniform_factorial", "--target", "gap_jvp_norms", "--output", str(out)]) == 0
     report = json.loads((out / "report.json").read_text())
     assert report["complete"] is True
     assert {r["target"]: r["status"] for r in report["targets"]} == {
-        "gap_reference_sampling": "passed", "gap_uniform_factorial": "passed"}
+        "gap_reference_sampling": "passed", "gap_uniform_factorial": "passed", "gap_jvp_norms": "passed"}
     assert json.loads((out / "gap_reference_sampling.json").read_text())["total_prompts"] == 11490
     assert json.loads((out / "gap_uniform_factorial.json").read_text())["n_runs"] == 8
-    missing = tmp_path / "norms"
-    assert main(ROOT, ["--target", "gap_jvp_norms", "--output", str(missing)]) == 1
-    assert json.loads((missing / "report.json").read_text())["targets"][0]["status"] == "incomplete"
+    norms = json.loads((out / "gap_jvp_norms.json").read_text())
+    assert norms["paper"] == {
+        "count": 19200, "minimum": pytest.approx(0.1354801421),
+        "below_1e-8": 0, "below_1e-6": 0,
+    }
+    assert norms["historical_check"]["summary"] == norms["paper"]
+    assert len(norms["runs"]) == 4
+    for run in norms["runs"].values():
+        assert [row["count"] for row in run["checkpoints"]] == [1600] * 3
+        assert run["max_abs_error_vs_autograd"] < 1e-7
+    assert norms["runs"]["mlp_onehot_relu_add_h128"]["checkpoints"][0]["minimum"] == norms["paper"]["minimum"]
+    current = norms["runs"]["tf_pizza_silu_add"]
+    legacy = norms["historical_check"]["silu_with_alpha_1"]
+    assert round(current["checkpoints"][1]["p01"], 2) == 7.41
+    assert round(legacy["checkpoints"][1]["p01"], 2) == 7.43
+    assert current["static"]["cond_p10"] == 3.12
+    assert legacy["static"]["cond_p10"] == 3.14
 
 
 def test_cli_rejects_corruption_of_recovered_input(tmp_path):
@@ -156,3 +170,40 @@ def test_cli_rejects_corruption_of_recovered_input(tmp_path):
     assert record["status"] == "failed"
     assert "checksum mismatch" in record["error"]
     assert not (out / "gap_reference_sampling.json").exists()
+
+
+@pytest.mark.parametrize("damage", ["tensor", "percentile", "self_neighbor"])
+def test_norm_reconstruction_requires_consistent_evidence(tmp_path, damage):
+    from gcs.reproduce.response_norms import response_norms
+    import numpy as np
+
+    rel = Path("evidence/response_norms")
+    dst = tmp_path / rel
+    shutil.copytree(REF / rel, dst)
+    if damage == "percentile":
+        p = dst / "historical_summary.json"
+        data = json.loads(p.read_text())
+        data["runs"]["tf_clock_relu_add"]["dynamic_jvp_norms"]["early"]["norm_p01"] += 1
+        p.write_text(json.dumps(data))
+    else:
+        p = dst / "tf_clock_relu_add.npz"
+        with np.load(p, allow_pickle=False) as z:
+            data = dict(z)
+        if damage == "tensor":
+            data["blocks.0.mlp.W_out"][0] = 0
+        else:
+            data["neighbors"][0, 0] = 0
+        np.savez(p, **data)
+    with pytest.raises((ValueError, AssertionError)):
+        response_norms(tmp_path)
+
+
+def test_tied_states_exclude_self_by_index():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("sklearn")
+    from gcs.analysis.geometry import build_knn_graph
+
+    x = torch.tensor([[1., 2.], [1., 2.], [2., 1.]])
+    indices, distances = build_knn_graph(x, k=1)
+    assert indices[:2, 0].tolist() == [1, 0]
+    assert distances[:2, 0].tolist() == [0, 0]

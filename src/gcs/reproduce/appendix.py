@@ -8,6 +8,10 @@ from . import statistics, revision
 
 
 def reproduce(target: str, ref: Path) -> dict:
+    if target == 'gap_jvp_norms':
+        from .response_norms import response_norms
+
+        return response_norms(ref)
     if target == 'gap_reference_sampling':
         from .recovered_controls import neighbor_enrichment
 
@@ -129,9 +133,6 @@ def reproduce(target: str, ref: Path) -> dict:
             'min_first_over_eighth': float(np.min(ratios)),
             'min_adjacent_ratio': float(np.min(adjacent)),
         }
-        result['unverified_claims'] = [
-            'JVP norm 19,200 / minimum 0.135: original per-response input missing.'
-        ]
         return result
     if target == 'app_reference_variants':
         result = {'prompt_sources': prompt_sources(ref)}

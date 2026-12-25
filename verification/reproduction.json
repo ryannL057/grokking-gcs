@@ -1,160 +1,160 @@
 {
   "paper": "NeurIPS 2026, December revision",
-  "complete": false,
+  "complete": true,
   "targets": [
     {
       "target": "fig01",
       "title": "The score and its trajectories",
       "status": "passed",
       "outputs": {
-        "fig01.pdf": "1980791596b15e513e4648c6f0f7debc96a6f7b27d9be8663250b8da026fbc0d",
+        "fig01.pdf": "a45d36b603e5f214771ef7474051fd3e566e6f097cd6e4624f37c168ad1998b8",
         "fig01.png": "90fe6e7fcd270cf32f107f1c1d7aaa79136737f63421c61a8a790da2ef32c526",
-        "fig01.svg": "a5f00234482ff468743c7ea2e8441d7767d46a98904aa43f48d2f42d6b8e7470"
+        "fig01.svg": "c9b8196c968efa46c2b4fffbeb0edc1f190656141770084bd1e004b7e1cdd903"
       },
-      "seconds": 2.913
+      "seconds": 2.917
     },
     {
       "target": "fig02",
       "title": "Attention and MLP trajectories across depths",
       "status": "passed",
       "outputs": {
-        "fig02.pdf": "2d76e848053a964b14d47babc0cb72ad6e6f5b97e512db4616623d4e9bd3c981",
+        "fig02.pdf": "02d291db72e97bdc88313c01b5f062a63a61a8435fa7fb6c921bd5e0542b0d24",
         "fig02.png": "6cd4bdcab49bed9b0dfaa5c6257d707eb7e2933ec816b7c87897f0f1f6265ccd",
-        "fig02.svg": "6bf68bcc44511d4a9da2e5558313886e417de88ac219211d7bdb6aeb86a89669"
+        "fig02.svg": "537d26fae54509fa757ba3a3af9700bdf60572715d441c3cb1959bd923532eae"
       },
-      "seconds": 2.631
+      "seconds": 2.694
     },
     {
       "target": "fig03",
       "title": "Replacing attention costs the final model more accuracy than replacing the MLP",
       "status": "passed",
       "outputs": {
-        "fig03.pdf": "329a058d057dffa505ca188fb9c52f5979d4aef3bc0d9835fcba8eb429910cce",
+        "fig03.pdf": "8403891c010333840ea53d911acf4e946d4aed946800f81d551c6fc8adae036b",
         "fig03.png": "fd3ebc7a37bffd1beda77c98309fabd0df112c70ba83003fd7af6bad8fa49a33",
-        "fig03.svg": "f8863bc1e31e100745c3fe300b965c5d2112e5950a40af9df3a9b99808165d2f"
+        "fig03.svg": "b506709f6a8078a0b22f30d80eed10fcc4cb1866a13c041dff86d0e9f6f52190"
       },
-      "seconds": 1.123
+      "seconds": 1.098
     },
     {
       "target": "fig04",
       "title": "Changing the probed token position changes the measured response",
       "status": "passed",
       "outputs": {
-        "fig04.pdf": "986b3b18be3de79ef2ab2a961235d4495de00cee1b123aea9f9ea6f81eba66de",
+        "fig04.pdf": "ced3fe0fbced28fa78af7202e9a486e3b9cde1c540653f60adc02d6ea1c9dc1b",
         "fig04.png": "b58af8bc5968d250debce1ac422fc60baf4a9b67a639b2f912e1af2c0fd3a5d1",
-        "fig04.svg": "0b562a04342fc4f29c14b9283aae16dc6f99c5f80ccf813d285fe54717e5e530"
+        "fig04.svg": "92a1d87a6cb47dceccf165713ea25168b701edf5013e653af10ae85cbdf7a0f5"
       },
-      "seconds": 1.978
+      "seconds": 1.959
     },
     {
       "target": "fig05",
       "title": "Coherence trajectories with three references from the same run",
       "status": "passed",
       "outputs": {
-        "fig05.pdf": "7f1ed280c2bdd6da2b496516a64216d311d891e530eb21ec1764b492e91cd476",
+        "fig05.pdf": "516a3b978742bb64e42648a20b4c1c7b38c44878dd1235c2a3cd8fb0a2bf89ff",
         "fig05.png": "457fecdabd50e30892ebacf4f02176f2115b6e5ccc7fe7ad528893ea534337e5",
-        "fig05.svg": "ab73bccca03bf7f2b2afd92140a855c9b6c31b881081748af05b04fc5425b49f"
+        "fig05.svg": "f83cf01e75fa592593db8fe7db06265c023fa3631fee5f7fccca76cb55efbdf2"
       },
-      "seconds": 2.038
+      "seconds": 2.06
     },
     {
       "target": "fig06",
       "title": "Number of probe directions",
       "status": "passed",
       "outputs": {
-        "fig06.pdf": "934dca329f33cff3e0af01b4ecfeddc31559faf6616e589b4ab4eac5fe7fb49e",
+        "fig06.pdf": "9adffde98ded7f60821b59e0a959743c2b1cf640d32c3632028937af14a1625a",
         "fig06.png": "8f507e836e4450e2b618450f99dc40b524da24a67822fab0daa8784249596fde",
-        "fig06.svg": "6fd7e4acf7f6e9e85b6939aed5474fc5f32b9635ec9f1ca39f5a7b6bae97a7f5"
+        "fig06.svg": "ca14a3e3fbff2887a5b11371217e15e040adc2601a3266064467802d3f676ce9"
       },
-      "seconds": 0.726
+      "seconds": 0.711
     },
     {
       "target": "fig07",
       "title": "Number of sampled inputs",
       "status": "passed",
       "outputs": {
-        "fig07.pdf": "352b3fb5b1c2822a6e76e6ba340e069371f1a000ba9728adf5b287ae58d54778",
+        "fig07.pdf": "ece91037b2b6d7ead252e302f4c613118fcc48dc971c43167c6080d8bff0b020",
         "fig07.png": "67ae1e42de2323ac55bb7c2d52ae0fde6253326176e5ba69c7da7976e9003094",
-        "fig07.svg": "936972c757dcdd5b8679ba20bde1cc87223631a1039e6a41cf25c1ea946d9110"
+        "fig07.svg": "5e81aad7774484a12b0e29b0dd52b72d5717a4947b6a4506404c8012ed64065a"
       },
-      "seconds": 0.466
+      "seconds": 0.447
     },
     {
       "target": "fig08",
       "title": "Number of neighbors",
       "status": "passed",
       "outputs": {
-        "fig08.pdf": "f7fffbfdbcd1998745530d07dc7ec0d112c1212ab85e4f79c8cbb441f63c57fe",
+        "fig08.pdf": "a0bd2a6177f25d0da5c233ecdb2b4c756d3e532ff58cddf67f3415703c2711b0",
         "fig08.png": "e82bb31d19e3e55112c871a526ce9c6d3dfa24a895f07a2da62878301af7ca24",
-        "fig08.svg": "17e7e67cb746d413649bd9e04bc8871c50863d5e2d62df2658ecd5adfc10ce64"
+        "fig08.svg": "7c871bf0b86269d0e8900e138b8b4d816414eee7d911f7183886575b89230a50"
       },
-      "seconds": 1.018
+      "seconds": 1.036
     },
     {
       "target": "fig09",
       "title": "Removing the derivative through attention",
       "status": "passed",
       "outputs": {
-        "fig09.pdf": "2486665bd35b67df9c0b4527a12a8628d6d9664fcdca84e5d07b44044af36e97",
+        "fig09.pdf": "75677b982b11b9418c1a1aa9bd5ef31143fb785e1c25bc2845eba269c719cff4",
         "fig09.png": "9b390b9a6d626cb18bea8349429b27a57d29cc21d5da07a58ef141688fd89c7b",
-        "fig09.svg": "f0987018bf3bb9e1cbe665c2fe6ea59d6f6c08acd04d55c9d89dbe961b47dfe3"
+        "fig09.svg": "1022e383b06bcef6cc128a1951a96dc422f484940ebd404a613af3d5328f0da2"
       },
-      "seconds": 2.027
+      "seconds": 2.041
     },
     {
       "target": "fig10",
       "title": "MLP trajectories by activation",
       "status": "passed",
       "outputs": {
-        "fig10.pdf": "f005c6691f58ee7fc841c8a74925825226650ec5aee1883ebb04433835472b8c",
+        "fig10.pdf": "5c72a260cfcbd9bf88f8c8f39b687fcf3446a11ef83ba9d6602fb13695a69683",
         "fig10.png": "47d12075af50296e4bba4aa872fc0aaee0851b1c749d410edc2cda77535c6ca4",
-        "fig10.svg": "0c2a0fc8cce182d9c8867c59721136773fe2e2730656e51698702f5c4b52fe38"
+        "fig10.svg": "3a31f895021a315e10e2b4d2847f32531c0297756f0022f8a2794322c387ed8a"
       },
-      "seconds": 2.043
+      "seconds": 2.059
     },
     {
       "target": "fig11",
       "title": "Attention trajectories by task",
       "status": "passed",
       "outputs": {
-        "fig11.pdf": "9cec0635932ef5c9d25b881a14a813853540510bc99afc276f5e03316d3d2f73",
+        "fig11.pdf": "0bc7fa3eb44ef395feb19d8e07b4c56ac237cd975a527b8dcd6927836d3f739e",
         "fig11.png": "801c1d9366ea436091540dde8c65b82e5d49d10ab00cf406075e2f7c2b5c4466",
-        "fig11.svg": "e9a69419346d7d59d4ade9419cd5347727af320507f17d9941c6eee8414eff10"
+        "fig11.svg": "cef47c28d54a81417932b3de9061d0331d324ad8655e8726ba0194f208c053a9"
       },
-      "seconds": 2.083
+      "seconds": 2.105
     },
     {
       "target": "fig12",
       "title": "MLP coherence recovery with learned or uniform attention",
       "status": "passed",
       "outputs": {
-        "fig12.pdf": "5ac01d77765185aebd6e3c065749039a75f09a5eb722ee6666a939fcaa05ed67",
-        "fig12.png": "143230059e5a7b9dd9062777f7ab073e1c089a7959786cb9bc1e3571b524f9d4",
-        "fig12.svg": "4f62cd47899ee689a185c778d12fcfa0041fcd05043fb2884dccf18bbf033ebc"
+        "fig12.pdf": "45da088cb6752df912acae4868b74d8100145f60273cd2514da7d35d4e377a18",
+        "fig12.png": "0500b58ee3724dc87394347c912e894d5ead7bda83a382891dbee45a7bd56472",
+        "fig12.svg": "56b13d56142a0bd046120e3aba054f1c61e2edd83a919d060725cac2ebc89ac9"
       },
-      "seconds": 1.803
+      "seconds": 1.833
     },
     {
       "target": "fig13",
       "title": "Attention patterns at five checkpoints",
       "status": "passed",
       "outputs": {
-        "fig13.pdf": "ca2a9362075eec0e2c6cb0dac83bff7be472c546fc6d855e91569a9ed1af23e3",
+        "fig13.pdf": "dfd4a68a745d326954989b3213ea88a76a864344c8196ac6ec9da9e82614507d",
         "fig13.png": "1b6241f04734c2cc5d75ccf3ce503efb524761cb221ec10dc5c1c3962a3abd54",
-        "fig13.svg": "70055e3448ec08cdee9b218c71918ab8e1822287e8a1e30d04c6ca30aa1acd36"
+        "fig13.svg": "10d00fd01414608ce1802116269bf58b73e588cb47ca63cf4578059190dd9c8d"
       },
-      "seconds": 2.609
+      "seconds": 2.648
     },
     {
       "target": "fig14",
       "title": "Parameter-count-matched MLP resets for each run",
       "status": "passed",
       "outputs": {
-        "fig14.pdf": "c107416e91d723421d4880380453d752446190da244e0bcdb62d92d8a166950c",
+        "fig14.pdf": "707c69e3c612c755567ce9e21beae264c60f0e36fb46d0c4c6f4ac73b2174c5f",
         "fig14.png": "7b6f6fa1f97c28f292e69d0429a69923ef7fdd1ad3d7d04f38891c6f73a9a7a5",
-        "fig14.svg": "747e36c23fae2f53de08bcf21e9d791316a20a4b51156adbad82df22544a85bb"
+        "fig14.svg": "322dacd7d29ec6ddb7f0744e2c98e4bd4bae1f8abcb2cff58bfa86aae2e19a4d"
       },
-      "seconds": 1.893
+      "seconds": 1.853
     },
     {
       "target": "tab01",
@@ -164,7 +164,7 @@
         "tab01.json": "271a09c0948cf48f8170ccbfa2b83208522e5fcfe538a6c02aef62e13fda4cde",
         "tab01.csv": "7f43ce56233a31b08a671ac394a5edb035c4fe583c1681976ac1465ccb5956f5"
       },
-      "seconds": 0.062
+      "seconds": 0.057
     },
     {
       "target": "tab02",
@@ -194,7 +194,7 @@
         "tab04.json": "845315e7e98d722a65764461d419bfb87eb709a0617281d632512d2944583cc7",
         "tab04.csv": "6e2e40bb85f5f7184256f158059e957b6be18faab99c234df2867dac86d91fdc"
       },
-      "seconds": 0.148
+      "seconds": 0.136
     },
     {
       "target": "tab05",
@@ -234,7 +234,7 @@
         "tab08.json": "192cc4e1de73d019a3bd68d1243c8e153b3e6e9fcaa36ad5366e170d3069c592",
         "tab08.csv": "17f253473f250608234ec6bf420e321efa20853bb78670669399899d2f605efa"
       },
-      "seconds": 0.218
+      "seconds": 0.206
     },
     {
       "target": "tab09",
@@ -244,7 +244,7 @@
         "tab09.json": "271a09c0948cf48f8170ccbfa2b83208522e5fcfe538a6c02aef62e13fda4cde",
         "tab09.csv": "cd0b69d63d2daea1e8e4e5c55ff4a26b5cb21ab2ef736af91cd24cb434d42a29"
       },
-      "seconds": 0.054
+      "seconds": 0.052
     },
     {
       "target": "tab10",
@@ -254,7 +254,7 @@
         "tab10.json": "61be8ccdb2315384627abb4f5a46b4501bc95b20a3d89fd95953e057102da816",
         "tab10.csv": "ae7da9bebbe913bb36ff4a1814ad1cdab215eb810be0b602fd57fe2a239e2230"
       },
-      "seconds": 0.057
+      "seconds": 0.054
     },
     {
       "target": "tab11",
@@ -264,7 +264,7 @@
         "tab11.json": "c148d2a8ea7968e10adbdca40261d2ee9ebbaec1a092bfe407e751b9563722a4",
         "tab11.csv": "1aa614eae7a29563c3b59366521d310b450fbc266bc26eb59469b8444b00d56e"
       },
-      "seconds": 1.03
+      "seconds": 0.983
     },
     {
       "target": "tab12",
@@ -284,7 +284,7 @@
         "tab13.json": "edd16cdddb9a42080c209126f9c550d9a949607544a9daec3917c897d1c97e73",
         "tab13.csv": "948a9fa84460c643748b557a2f2af8f322dc2b8ccf776d2d67c9d9160b5ad2b9"
       },
-      "seconds": 0.006
+      "seconds": 0.005
     },
     {
       "target": "tab14",
@@ -329,9 +329,9 @@
       "title": "Probe, SVD, Procrustes and detached-gradient checks",
       "status": "passed",
       "outputs": {
-        "app_measurement.json": "18c362c526b9deb25a8f7a2dbdafb55507940288e5164666b053738658a4b79f"
+        "app_measurement.json": "fbfc16680db0fd9efaa2117aca4229899be844f8f0589add7640997ba179d5af"
       },
-      "seconds": 0.026
+      "seconds": 0.025
     },
     {
       "target": "app_order",
@@ -340,7 +340,7 @@
       "outputs": {
         "app_order.json": "4ad522194629f0676987064bce60ba351c5bf50b87faf2c7910a0b64d15cb055"
       },
-      "seconds": 0.233
+      "seconds": 0.226
     },
     {
       "target": "app_robustness",
@@ -349,7 +349,7 @@
       "outputs": {
         "app_robustness.json": "1966309b5999c84e5ad54133b6f5ea741c484b349cf0e1250168150f61cce84c"
       },
-      "seconds": 0.223
+      "seconds": 0.219
     },
     {
       "target": "app_selectors",
@@ -358,7 +358,7 @@
       "outputs": {
         "app_selectors.json": "2f93cb9cb7c36d4ca790c54eb19e5e706b4397523ce447195a7823f5859fbca6"
       },
-      "seconds": 0.64
+      "seconds": 0.625
     },
     {
       "target": "app_interventions",
@@ -376,7 +376,7 @@
       "outputs": {
         "app_uniform_graphs.json": "af27a8437a565ef305c84a26e464d726a6038a3e3bd95095d7d3cab9c6e6faff"
       },
-      "seconds": 0.096
+      "seconds": 0.093
     },
     {
       "target": "app_reference_variants",
@@ -385,14 +385,16 @@
       "outputs": {
         "app_reference_variants.json": "fda339527cde76772ab179d613a5be3c56c63e356501c8fb8a7871975d4bb54f"
       },
-      "seconds": 0.017
+      "seconds": 0.016
     },
     {
       "target": "gap_jvp_norms",
       "title": "19,200 response-norm audit",
-      "status": "incomplete",
-      "error": "Original per-response arrays and exact generating protocol have not been located; the reported minimum 0.135 is not independently verified here.",
-      "seconds": 0.0
+      "status": "passed",
+      "outputs": {
+        "gap_jvp_norms.json": "b9fdfb80c7ce399817ca10c689fe1b997f8290e983cb77631224962bb212bee9"
+      },
+      "seconds": 0.428
     },
     {
       "target": "gap_reference_sampling",
