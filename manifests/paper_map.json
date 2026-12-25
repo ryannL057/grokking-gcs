@@ -1,5 +1,5 @@
 {
-  "paper": "NeurIPS 2026 camera-ready",
+  "paper": "NeurIPS 2026, December revision",
   "targets": [
     {
       "id": "fig01",
@@ -49,7 +49,7 @@
       "labels": [
         "fig:checkpoint_surgery"
       ],
-      "title": "Accuracy after activation patching and parameter resets",
+      "title": "Replacing attention costs the final model more accuracy than replacing the MLP",
       "inputs": [
         "results/reference/source_data/round10/activation_patch_per_run.csv",
         "results/reference/source_data/round10/figure3_provenance.json",
@@ -87,7 +87,7 @@
       "id": "fig04",
       "kind": "figure",
       "number": 4,
-      "page": 18,
+      "page": 20,
       "labels": [
         "fig:probe_positions"
       ],
@@ -106,7 +106,7 @@
       "id": "fig05",
       "kind": "figure",
       "number": 5,
-      "page": 19,
+      "page": 21,
       "labels": [
         "fig:reference_trajectories"
       ],
@@ -124,7 +124,7 @@
       "id": "fig06",
       "kind": "figure",
       "number": 6,
-      "page": 19,
+      "page": 22,
       "labels": [
         "fig:probe_dimension"
       ],
@@ -143,7 +143,7 @@
       "id": "fig07",
       "kind": "figure",
       "number": 7,
-      "page": 20,
+      "page": 22,
       "labels": [
         "fig:sample_size"
       ],
@@ -162,7 +162,7 @@
       "id": "fig08",
       "kind": "figure",
       "number": 8,
-      "page": 20,
+      "page": 23,
       "labels": [
         "fig:neighbor_count"
       ],
@@ -180,7 +180,7 @@
       "id": "fig09",
       "kind": "figure",
       "number": 9,
-      "page": 20,
+      "page": 23,
       "labels": [
         "fig:detached_attention"
       ],
@@ -198,7 +198,7 @@
       "id": "fig10",
       "kind": "figure",
       "number": 10,
-      "page": 21,
+      "page": 24,
       "labels": [
         "fig:cohort_mlp"
       ],
@@ -216,7 +216,7 @@
       "id": "fig11",
       "kind": "figure",
       "number": 11,
-      "page": 21,
+      "page": 24,
       "labels": [
         "fig:cohort_attention"
       ],
@@ -234,7 +234,7 @@
       "id": "fig12",
       "kind": "figure",
       "number": 12,
-      "page": 23,
+      "page": 25,
       "labels": [
         "fig:constant_attention"
       ],
@@ -252,7 +252,7 @@
       "id": "fig13",
       "kind": "figure",
       "number": 13,
-      "page": 23,
+      "page": 26,
       "labels": [
         "fig:attention_maps"
       ],
@@ -270,7 +270,7 @@
       "id": "fig14",
       "kind": "figure",
       "number": 14,
-      "page": 27,
+      "page": 30,
       "labels": [
         "fig:matched_mlp"
       ],
@@ -298,7 +298,8 @@
         "results/reference/source_data/round12/schedule_protocol_per_run.csv",
         "results/reference/source_data/round12/schedule_raw_trajectories.csv",
         "results/reference/source_data/round13/crossed_shape_rules_per_run.csv",
-        "results/reference/source_data/round25/summary.json"
+        "results/reference/source_data/round25/summary.json",
+        "arxiv_additions/appendix_e_data/task_corrections.json"
       ],
       "status": "verified_cached",
       "command": "python scripts/reproduce.py --target tab01 --output outputs/tab01",
@@ -539,7 +540,7 @@
       "id": "tab06",
       "kind": "table",
       "number": 6,
-      "page": 14,
+      "page": 15,
       "labels": [
         "tab:primary_saved_ranges"
       ],
@@ -557,11 +558,11 @@
       "id": "tab07",
       "kind": "table",
       "number": 7,
-      "page": 15,
+      "page": 16,
       "labels": [
         "tab:compute_cost"
       ],
-      "title": "Representative wall-clock times (single RTX 4090)",
+      "title": "Wall-clock times of four one-layer runs (single RTX 4090, from file timestamps)",
       "inputs": [
         "results/reference/metadata/table07.json"
       ],
@@ -575,7 +576,7 @@
       "id": "tab08",
       "kind": "table",
       "number": 8,
-      "page": 18,
+      "page": 21,
       "labels": [
         "tab:aggregation_cohort"
       ],
@@ -594,7 +595,7 @@
       "id": "tab09",
       "kind": "table",
       "number": 9,
-      "page": 21,
+      "page": 24,
       "labels": [
         "tab:trajectory_by_task"
       ],
@@ -603,7 +604,8 @@
         "results/reference/primary/training_metrics.csv.gz",
         "results/reference/source_data/round12/schedule_protocol_per_run.csv",
         "results/reference/source_data/round12/schedule_raw_trajectories.csv",
-        "results/reference/source_data/round13/crossed_shape_rules_per_run.csv"
+        "results/reference/source_data/round13/crossed_shape_rules_per_run.csv",
+        "arxiv_additions/appendix_e_data/task_corrections.json"
       ],
       "status": "verified_cached",
       "command": "python scripts/reproduce.py --target tab09 --output outputs/tab09",
@@ -615,7 +617,7 @@
       "id": "tab10",
       "kind": "table",
       "number": 10,
-      "page": 22,
+      "page": 25,
       "labels": [
         "tab:null_baselines"
       ],
@@ -630,7 +632,8 @@
         "results/reference/source_data/round25/N3_permutation_replicate_counts.csv",
         "results/reference/source_data/round25/manifest.json",
         "results/reference/source_data/round25/order_summary.json",
-        "results/reference/source_data/round25/summary.json"
+        "results/reference/source_data/round25/summary.json",
+        "arxiv_additions/appendix_e_data/task_corrections.json"
       ],
       "status": "verified_cached",
       "command": "python scripts/reproduce.py --target tab10 --output outputs/tab10",
@@ -642,7 +645,7 @@
       "id": "tab11",
       "kind": "table",
       "number": 11,
-      "page": 25,
+      "page": 28,
       "labels": [
         "tab:selector_replacement"
       ],
@@ -664,7 +667,7 @@
       "id": "tab12",
       "kind": "table",
       "number": 12,
-      "page": 25,
+      "page": 28,
       "labels": [
         "tab:window_example"
       ],
@@ -687,7 +690,7 @@
       "id": "tab13",
       "kind": "table",
       "number": 13,
-      "page": 25,
+      "page": 28,
       "labels": [
         "tab:window_sites"
       ],
@@ -710,7 +713,7 @@
       "id": "tab14",
       "kind": "table",
       "number": 14,
-      "page": 26,
+      "page": 29,
       "labels": [
         "tab:fourier_trend"
       ],
@@ -737,7 +740,7 @@
       "id": "tab15",
       "kind": "table",
       "number": 15,
-      "page": 27,
+      "page": 30,
       "labels": [
         "tab:intervention_summary_appendix"
       ],
@@ -821,13 +824,14 @@
     {
       "id": "app_scope",
       "kind": "appendix_analysis",
-      "title": "Architecture and group scope pilots",
+      "title": "Architecture and group pilots, including S5 thresholds",
       "status": "verified_cached",
       "inputs": [
         "results/reference/evidence/narrative/groups.csv",
         "results/reference/evidence/narrative/layernorm_one_layer.csv",
         "results/reference/evidence/narrative/layernorm_two_layer.csv",
-        "results/reference/evidence/narrative/s5_full_cohort.csv"
+        "results/reference/evidence/narrative/s5_full_cohort.csv",
+        "results/reference/evidence/revision/s5.csv"
       ],
       "command": "python scripts/reproduce.py --target app_scope --output outputs/app_scope",
       "cached_level": "aggregate_per_run_metrics",
@@ -840,7 +844,8 @@
       "status": "verified_cached",
       "inputs": [
         "results/reference/evidence/narrative/near_solved.csv",
-        "results/reference/evidence/narrative/non_grok.csv"
+        "results/reference/evidence/narrative/non_grok.csv",
+        "results/reference/evidence/revision/controls.csv"
       ],
       "command": "python scripts/reproduce.py --target app_endpoints --output outputs/app_endpoints",
       "cached_level": "aggregate_per_run_metrics",
@@ -876,14 +881,17 @@
     {
       "id": "app_order",
       "kind": "appendix_analysis",
-      "title": "Signed order of attention and MLP upturns",
+      "title": "Upturn order, numerical precision and reference sensitivity",
       "status": "verified_cached",
       "inputs": [
         "results/reference/primary/training_metrics.csv.gz",
         "results/reference/source_data/round12/schedule_protocol_per_run.csv",
         "results/reference/source_data/round12/schedule_raw_trajectories.csv",
         "results/reference/source_data/round13/crossed_shape_rules_per_run.csv",
-        "results/reference/source_data/round25/order_summary.json"
+        "results/reference/source_data/round25/order_summary.json",
+        "arxiv_additions/appendix_e_data/task_corrections.json",
+        "results/reference/evidence/revision/primary_scores.csv.gz",
+        "results/reference/evidence/revision/order_null_float64.json"
       ],
       "command": "python scripts/reproduce.py --target app_order --output outputs/app_order",
       "cached_level": "numeric_recomputation",
@@ -901,7 +909,8 @@
         "results/reference/source_data/round12/schedule_raw_trajectories.csv",
         "results/reference/source_data/round12/threshold_grid_counts.csv",
         "results/reference/source_data/round13/crossed_shape_rules_per_run.csv",
-        "results/reference/source_data/round25/summary.json"
+        "results/reference/source_data/round25/summary.json",
+        "arxiv_additions/appendix_e_data/task_corrections.json"
       ],
       "command": "python scripts/reproduce.py --target app_robustness --output outputs/app_robustness",
       "cached_level": "numeric_recomputation_and_per_run_aggregation",
@@ -911,7 +920,7 @@
           "id": "amplitude_thresholds",
           "paper_location": "Appendix C, trajectory diagnostics",
           "output_key": "threshold_sweep",
-          "description": "Raw 3 x 3 threshold grid: joint count range 88\u201397"
+          "description": "Raw 3 x 3 threshold grid: joint count range 88–97"
         }
       ]
     },

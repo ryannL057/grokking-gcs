@@ -872,14 +872,14 @@
     },
     {
       "path": "results/reference/metadata/table05.json",
-      "size": 885,
-      "sha256": "ed0c0ab72a5f80228c786768073dddfecad81d51136a11217c0e72c4f649221d",
+      "size": 1104,
+      "sha256": "b9b44c576995653ec974847282979cb718c98fff118145869cbba6eb7b731853",
       "package": "results"
     },
     {
       "path": "results/reference/metadata/table07.json",
-      "size": 517,
-      "sha256": "bbe63a4e9ebb5154d4f19f379f1954c252c3d952f58df52dded3bebde866c0e8",
+      "size": 641,
+      "sha256": "8ce7619f8e689f7790b84e1219fd76fde322fabe7ba3983c0f7101686011d32b",
       "package": "results"
     },
     {
@@ -974,8 +974,8 @@
     },
     {
       "path": "results/reference/source_data/reviewed_display_repairs/attention_controls.npz",
-      "size": 10133,
-      "sha256": "e926392dac7e417c8c2b7531aa3607c8758da289d4bf6e88331af9ef01614372",
+      "size": 17334,
+      "sha256": "302873c701ff52afccb23607528f1b3e9ed7a04b20702a408757c30151a9f629",
       "package": "results"
     },
     {
@@ -992,8 +992,8 @@
     },
     {
       "path": "results/reference/source_data/reviewed_display_repairs/provenance.json",
-      "size": 1102,
-      "sha256": "e13adf1e1e89f45d7191cd1cb055639398ecb37be6765a5529dacb12f74e8580",
+      "size": 1447,
+      "sha256": "58a5cec6562c3c4b9c4c84ec74ccddc676b42f8344de2b494f140fa0bebf1a5a",
       "package": "results"
     },
     {
@@ -1358,8 +1358,8 @@
     },
     {
       "path": "results/reference/source_data/round34_figure_data/fig4c_points.csv",
-      "size": 10970,
-      "sha256": "271fdf3eb1d9837a6480a033fb4db7d5e25bcf5fc368c4950828188b7003c0fc",
+      "size": 12262,
+      "sha256": "3ee2bd1505c18c8ab2fca772df360dbc5c5499ff06a4338ea057991efd360a07",
       "package": "results"
     },
     {
@@ -2384,8 +2384,8 @@
     },
     {
       "path": "configs/primary/1l_gelu_add_s777.json",
-      "size": 502,
-      "sha256": "7b32ab74039b39310d5991d8a774496d6d03ae6bb483b7677ce2835764923436",
+      "size": 533,
+      "sha256": "8ee081528bc6626114bf75622162f68628ba1b9ff0647826f790018ebd0282bb",
       "package": "configs"
     },
     {
@@ -2402,8 +2402,8 @@
     },
     {
       "path": "configs/primary/1l_gelu_div_s777.json",
-      "size": 502,
-      "sha256": "55d84b0f9963b58f7ed91e5457fc892be348d48654fd07a4b0e33210e1c00bf9",
+      "size": 533,
+      "sha256": "f82ebb396f31ace0c5c63c45bb845c0daf5354310defb8b032b98ad695f751eb",
       "package": "configs"
     },
     {
@@ -2438,8 +2438,8 @@
     },
     {
       "path": "configs/primary/1l_gelu_sub_s777.json",
-      "size": 502,
-      "sha256": "27d81e134df5183ee8dd82adfedad7e213decbc8196e1e21d1fd583b8170e673",
+      "size": 533,
+      "sha256": "f04b91b33435cde6c3805015173d6a69de3a012a29e09018950f20bebaf587cf",
       "package": "configs"
     },
     {
@@ -2474,8 +2474,8 @@
     },
     {
       "path": "configs/primary/1l_relu_div_s777.json",
-      "size": 502,
-      "sha256": "dce439589c60966eefa709a005b1bcb04c5fcf41816acc260225abf25d26457d",
+      "size": 533,
+      "sha256": "af994435546833290ce3440184ea39cebb0b9040d213587d98008d4103f6dc4a",
       "package": "configs"
     },
     {
@@ -2510,8 +2510,8 @@
     },
     {
       "path": "configs/primary/1l_relu_sub_s777.json",
-      "size": 502,
-      "sha256": "9b769cc275db486a7135d6c186cfa0bda28057b6107d2c74e7ef36a3dec3b9d7",
+      "size": 533,
+      "sha256": "5a040f38983261cc85a72d457408cf9aa93d0d3b8037d33a7c1943998e222e4b",
       "package": "configs"
     },
     {
@@ -2522,8 +2522,8 @@
     },
     {
       "path": "configs/primary/1l_silu_add_s777.json",
-      "size": 502,
-      "sha256": "b0d6b24c7a790bb4636545ea29266b7082b4c100f39fc0008f58f99e745a4ae5",
+      "size": 533,
+      "sha256": "36f1fbc31ff530a300d603dc8cedd09b8c3a6fffbbcbb2e67a71749f10d85638",
       "package": "configs"
     },
     {
@@ -2540,8 +2540,8 @@
     },
     {
       "path": "configs/primary/1l_silu_div_s777.json",
-      "size": 502,
-      "sha256": "d4680c4fbf1dfdadc0bd5a7463f7b9488f1a80d47cf2607774378bd7376df1d2",
+      "size": 533,
+      "sha256": "c093bed5d375cf765a458f9ca71329bd09140a1ca179acb347c298fe1c564cb8",
       "package": "configs"
     },
     {
@@ -2576,8 +2576,8 @@
     },
     {
       "path": "configs/primary/1l_silu_sub_s777.json",
-      "size": 502,
-      "sha256": "f49a7b0fed5d443ca8e9bfb756ff3f6b22b0abf5ed16bad3e1bfbda9ed841bcf",
+      "size": 533,
+      "sha256": "198268a8b06cf01961a0e26b0020b49ba515c11d44340ba9bd17f1fec2a3cb72",
       "package": "configs"
     },
     {
@@ -2594,8 +2594,8 @@
     },
     {
       "path": "configs/primary/2l_gelu_add_s777.json",
-      "size": 502,
-      "sha256": "6851072013a249613dd5863ee17485d02377544c18750a411dd61e28c72f9ea4",
+      "size": 554,
+      "sha256": "60740b9a95299768af1076d3462100e0688231e46178736d8677d101641c1032",
       "package": "configs"
     },
     {
@@ -2660,8 +2660,8 @@
     },
     {
       "path": "configs/primary/2l_relu_add_s777.json",
-      "size": 502,
-      "sha256": "80707d3b941b1207ccdadd5759230cae9fb9e58997870c87eebb55ed7b4bc94e",
+      "size": 534,
+      "sha256": "5edef72f30fe9011e9a24b468a547ad333b6d4a93c7461f55691a9f29e479970",
       "package": "configs"
     },
     {
@@ -2732,8 +2732,8 @@
     },
     {
       "path": "configs/primary/2l_silu_add_s777.json",
-      "size": 502,
-      "sha256": "ffb80d7fe72c7022d2aa1ba5e5158f47ebb1db87ced94190f22026e9b05cc13d",
+      "size": 534,
+      "sha256": "542b9b4ed4f236fb3e037a3dfba2d80c5cf74a61fda75b3afce3f43efb15e1d1",
       "package": "configs"
     },
     {
@@ -2798,8 +2798,8 @@
     },
     {
       "path": "configs/primary/3l_gelu_add_s777.json",
-      "size": 502,
-      "sha256": "8543d6960c3c0e9acfd92d52212162ecd2e83990eaa9d5f8d94f002f9d253412",
+      "size": 582,
+      "sha256": "5ab873c598d3c2176ddbe17489e9fe6999cdee2b23cf1f0d5b9d069ccd85bbe4",
       "package": "configs"
     },
     {
@@ -2864,8 +2864,8 @@
     },
     {
       "path": "configs/primary/3l_relu_add_s777.json",
-      "size": 502,
-      "sha256": "6150c03f2acbbe89c36b5433cfa2d74d47c84b9b2d1828f13c580115dffb1d59",
+      "size": 582,
+      "sha256": "820ab0e14118a43b9f1b7645f14cf1717c14d870eb1af39e395fa1e2c2daa81b",
       "package": "configs"
     },
     {
@@ -2936,8 +2936,8 @@
     },
     {
       "path": "configs/primary/3l_silu_add_s777.json",
-      "size": 502,
-      "sha256": "e2adb028188c333e668f3877c8a2cc414c18a5984961e5e5000827f343a9a094",
+      "size": 582,
+      "sha256": "93f37627fa9eea1de0b1e5294d4cc2e8c035858e4e2d653c06b088d33b3d4cc0",
       "package": "configs"
     },
     {
@@ -3113,6 +3113,42 @@
       "size": 1312,
       "sha256": "96ae61c093e68d5b37eabbdccf1fb663e67d563f00a06ce611f526c22948800a",
       "package": "results"
+    },
+    {
+      "path": "arxiv_additions/appendix_e_data/task_corrections.json",
+      "size": 926,
+      "sha256": "c634a20ca5221a0932ac06a98b68ccc805b7737731e7d824bc17b9a954f91422",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/revision/controls.csv",
+      "size": 86768,
+      "sha256": "8586897e1bef22b215b551410f95acc57a60d165c80897281304c20430501cbf",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/revision/order_null_float64.json",
+      "size": 1510,
+      "sha256": "6d9c267a54f7fb070a57ec6c94e1071e7b532f9a3e95232d67ac7f31dad568e9",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/revision/primary_scores.csv.gz",
+      "size": 368393,
+      "sha256": "7d1082c6c8a87df096fed53561226048bb031c9c3bdf2099a54fd113fccb063a",
+      "package": "results"
+    },
+    {
+      "path": "results/reference/evidence/revision/s5.csv",
+      "size": 163252,
+      "sha256": "043af41e898f736fe9136cb93bd7e0672a1f53a3b034ae28d6adbf0caec8f1d0",
+      "package": "results"
+    },
+    {
+      "path": "configs/reference_indices.json",
+      "size": 121001,
+      "sha256": "e2f5d7f7613cdf17cf054cc9fdc0ad608841234af47f125184cccb36e105b887",
+      "package": "configs"
     }
   ]
 }

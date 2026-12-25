@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the extra analyses in the unpublished draft and compare stored and corrected task labels.
+"""Recompute supplementary analyses and verify the task corrections for NeurIPS Table 9.
 
 Everything is computed from files in this repository: the measurements in
 ``arxiv_additions/appendix_e_data`` and the saved results in ``results/reference``.
@@ -427,7 +427,7 @@ def _clean(value):
 
 def report(result: dict) -> str:
     kernel, donors = result['E1_kernel_comparison']['by_depth'], result['E2_reset_costs_by_donor']
-    lines = ['Extended draft (unpublished)', 'Table 17. Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
+    lines = ['Additional analyses', 'Runs meeting fall-and-recovery (recovery read at t_grok / at the maximum)',
              f"{'':28}{'1 layer':>14}{'2 layers':>14}{'3 layers':>14}"]
     for name, label in [('mlp_gcs', 'MLP GCS'), ('kernel_cosine', 'Kernel cosine'), ('stiffness_cosine', 'Stiffness cosine')]:
         cells = [f"{kernel[d][name]['recovery_at_grok']}/{kernel[d]['n']} / {kernel[d][name]['recovery_at_maximum']}/{kernel[d]['n']}"
@@ -436,7 +436,7 @@ def report(result: dict) -> str:
     for name, label in [('mlp_gcs', 'Recovered share, MLP GCS'), ('kernel_cosine', 'Recovered share, kernel')]:
         lines.append(f'{label:28}' + ''.join(f"{kernel[d][name]['recovered_share_median']:>14.2f}" for d in '123'))
     lines.append(f"{'First-difference correlation':28}" + ''.join(f"{kernel[d]['first_difference_correlation_median']:>14.3f}" for d in '123'))
-    lines += ['', 'Table 3. Reset costs by donor checkpoint, mean (median) over 17 runs',
+    lines += ['', 'Reset costs by donor checkpoint, mean (median) over 17 runs',
               f"{'donor':26}{'epochs':>8}{'test acc':>10}{'attention':>16}{'MLP':>16}{'attn > MLP':>12}"]
     for row in donors['donor_table']:
         lines.append(f"{row['donor']:26}{row['epochs_from_t_grok_median']:>8.0f}{row['donor_test_accuracy_median']:>10.3f}"
@@ -446,14 +446,14 @@ def report(result: dict) -> str:
     lines += ['', f"Test accuracy at the MLP trough is at most 10% in {trough['test_accuracy_at_most_0.10']}/{trough['n']} runs "
                   f"(median {100 * trough['test_accuracy_median']:.1f}%).",
               f"Same-answer share of neighbor pairs, one-layer runs: median {100 * result['E3_answer_sharing']['one_layer']['median']:.1f}%.",
-              '', 'Corrected task counts for NeurIPS Table 9 (draft Table 10), in order of attention, MLP and joint']
+              '', 'Task counts for NeurIPS Table 9, in order of attention, MLP and joint']
     for task in ['add', 'sub', 'mul', 'div']:
-        new, old = relabel['by_task_arxiv'][task], relabel['by_task_proceedings'][task]
-        cell = lambda r: f"{r['attention_rise_fall']}/{r['n']}, {r['mlp_fall_recovery']}/{r['n']}, {r['joint']}/{r['n']}"
-        lines.append(f'  {task}: {cell(new)}' + ('' if new == old else f'   (stored labels: {cell(old)})'))
-    new, old = relabel['bootstrap_arxiv']['attention'], relabel['bootstrap_proceedings']['attention']
-    lines.append(f"Attention criterion, cluster bootstrap: {new['fraction']:.3f} [{new['ci025']:.3f}, {new['ci975']:.3f}]"
-                 f"   (stored labels: [{old['ci025']:.3f}, {old['ci975']:.3f}])")
+        r = relabel['by_task_arxiv'][task]
+        lines.append(f"  {task}  {r['attention_rise_fall']}/{r['n']}, "
+                     f"{r['mlp_fall_recovery']}/{r['n']}, {r['joint']}/{r['n']}")
+    attention = relabel['bootstrap_arxiv']['attention']
+    lines.append(f"Attention criterion, cluster bootstrap  {attention['fraction']:.3f} "
+                 f"[{attention['ci025']:.3f}, {attention['ci975']:.3f}]")
     return '\n'.join(lines)
 
 

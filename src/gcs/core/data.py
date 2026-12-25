@@ -22,6 +22,7 @@ def create_data(
     task='add',
     reserve_fraction=0.0,
     include_reserved_in_train=False,
+    legacy_split_rng=False,
 ):
     """
     Create modular arithmetic dataset.
@@ -91,7 +92,9 @@ def create_data(
             f"train={train_size}, reserve={reserve_size}, total={n_total}"
         )
 
-    generator = torch.Generator().manual_seed(seed)
+    # The old split consumed the global CPU stream before model initialization.
+    # Both modes return the same permutation for this seed.
+    generator = None if legacy_split_rng else torch.Generator().manual_seed(seed)
     perm = torch.randperm(n_total, generator=generator)
 
     train_idx = perm[:train_size]

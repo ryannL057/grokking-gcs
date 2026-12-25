@@ -74,6 +74,23 @@ Keep `results/reference/` unchanged during normal use. To publish revised refere
 
 Larger checkpoint studies require training the relevant configurations or supplying their weights. The included example runs with the bundled files and does not download additional weights.
 
+## Reference inputs and rescoring
+
+The [ordered indices](../configs/reference_indices.json) are zero-based positions in the seeded training split. They were recovered by matching the archived last-block prompts against the training inputs. Each of the 104 rows has 200 distinct indices. The two corrected multiplication configs retain their historical IDs.
+
+The [checkpoint comparisons](../results/reference/evidence/revision/) use run IDs and epoch labels as keys. The raw archive for comparison is `source_data/round12/schedule_raw_trajectories.csv`.
+
+| File | Origin and coverage |
+|---|---|
+| `primary_scores.csv.gz` | Pairwise float64 scores at 14,662 checkpoints. The source column distinguishes 5,185 scores retained from March and 9,477 from December. December takes precedence at 315 overlaps. Batched attention is present for 10,777 checkpoints. Endpoint columns cover the three changed references. Empty fields mean no comparison. |
+| `order_null_float64.json` | Saved summary of 1,000 replicates for each order null on the float64 series |
+| `controls.csv` | Earlier and union scores from the last block of all five full controls. The historical decisions in `evidence/narrative/non_grok.csv` use the first block for two runs. |
+| `s5.csv` | Two sets of scores and the grokking anchor for the five S5 runs reaching the criterion, 250 checkpoints each |
+
+Figure 3c uses `coherence_norm` for resets of the four attention matrices or of the MLP. The extra column `attn_pos_coherence_norm` records a different intervention that includes positional embeddings. Figure 12 uses the edge union for the three uniform-attention curves. The [provenance file](../results/reference/source_data/reviewed_display_repairs/provenance.json) identifies the score export.
+
 ## Manuscript version
 
-Figure and table numbers, titles, page references and numerical targets in the [paper map](../manifests/paper_map.json) match the November 2026 NeurIPS camera-ready PDF.
+Figure and table numbers, titles, page references and numerical targets in the [paper map](../manifests/paper_map.json) match the December revision of the NeurIPS paper.
+
+The stored task, depth, activation and seed identify each run in the archive. The [task corrections](../arxiv_additions/appendix_e_data/task_corrections.json) apply after joining the records by those keys. In the per-run output of `tab01` and `tab09`, `task` preserves the archive label and `analysis_task` gives the operation used for the counts. The bootstrap also uses the corrected operation. This keeps two distinct multiplication runs at each affected depth even though they share a seed and activation. [Run IDs and evidence](../arxiv_additions/README.md#two-relabeled-runs).

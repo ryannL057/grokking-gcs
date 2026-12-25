@@ -51,7 +51,6 @@ def inch(x0, y0, w, h):
 def main(out_stem='figures/figure1_path_coherence'):
     mpl.rcParams.update(
         {
-            'font.family': 'Times New Roman',
             'font.size': 9,
             'axes.labelsize': 9,
             'xtick.labelsize': 8.5,

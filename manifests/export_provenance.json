@@ -47,7 +47,8 @@
   {
     "path": "results/reference/source_data/reviewed_display_repairs/provenance.json",
     "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_neurips_funding_ack_20261104/manuscript_source/source_data/reviewed_display_repairs/provenance.json",
-    "source_sha256": "e13adf1e1e89f45d7191cd1cb055639398ecb37be6765a5529dacb12f74e8580"
+    "source_sha256": "e13adf1e1e89f45d7191cd1cb055639398ecb37be6765a5529dacb12f74e8580",
+    "processing": "December update records the uniform-attention rescoring and its archived input digest."
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/probe_artists.npz",
@@ -56,8 +57,8 @@
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/attention_controls.npz",
-    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_neurips_funding_ack_20261104/manuscript_source/source_data/reviewed_display_repairs/attention_controls.npz",
-    "source_sha256": "e926392dac7e417c8c2b7531aa3607c8758da289d4bf6e88331af9ef01614372"
+    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/delivery/camera_ready_verified_scoring_20261224/manuscript_source/source_data/reviewed_display_repairs/attention_controls.npz",
+    "source_sha256": "302873c701ff52afccb23607528f1b3e9ed7a04b20702a408757c30151a9f629"
   },
   {
     "path": "results/reference/source_data/reviewed_display_repairs/probe_aggregate.csv",
@@ -1136,8 +1137,8 @@
   },
   {
     "path": "results/reference/source_data/round34_figure_data/fig4c_points.csv",
-    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/source_data/round34_figure_data/fig4c_points.csv",
-    "source_sha256": "271fdf3eb1d9837a6480a033fb4db7d5e25bcf5fc368c4950828188b7003c0fc"
+    "source": "paper_versions/neurips_2026_camera_ready_revision_20260929/audit/conservative_revision_20261103/figures_work/fig4/source_data/round34_figure_data/fig4c_points.csv",
+    "source_sha256": "3ee2bd1505c18c8ab2fca772df360dbc5c5499ff06a4338ea057991efd360a07"
   },
   {
     "path": "results/reference/source_data/figure1_example_selection.json",

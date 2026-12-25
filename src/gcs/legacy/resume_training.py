@@ -72,6 +72,7 @@ def main(argv=None):
         seed=config["seed"],
         device=device,
         task=task,
+        legacy_split_rng=config.get('legacy_split_rng', False),
     )
 
     # Create model
@@ -99,6 +100,7 @@ def main(argv=None):
             ckpt_path = ckpt_dir / f"{act_type.lower()}_epoch_{epoch:05d}.pth"
             torch.save({
                 "epoch": epoch,
+                "completed_updates": epoch + int(config.get("record_after_update", False)),
                 "model_state_dict": model.state_dict(),
                 "config": config,
             }, ckpt_path)
@@ -114,7 +116,10 @@ def main(argv=None):
         record_frequency=config.get("record_frequency", 200),
         device=device,
         verbose=True,
+        record_after_update=config.get('record_after_update', False),
         checkpoint_callback=checkpoint_callback,
+        optimizer_type=config.get('optimizer', 'AdamW'),
+        betas=tuple(config.get('betas', (0.9, 0.98))),
         start_epoch=start_epoch,
         max_grad_norm=config.get("grad_clip", None),
     )
@@ -123,6 +128,7 @@ def main(argv=None):
     final_ckpt = ckpt_dir / f"{act_type.lower()}_epoch_{args.epochs - 1:05d}.pth"
     torch.save({
         "epoch": args.epochs - 1,
+        "completed_updates": args.epochs,
         "model_state_dict": model.state_dict(),
         "config": config,
     }, final_ckpt)
@@ -134,11 +140,9 @@ def main(argv=None):
 
     new_m = metrics.to_dict()
     for key in ["log_steps", "train_accuracies", "test_accuracies",
-                "train_losses", "test_losses"]:
+                "train_losses", "test_losses", "norms", "norms_attn", "norms_mlp"]:
         if key in old_m and key in new_m:
             old_m[key] = list(old_m[key]) + list(new_m[key])
-    if "norms" in old_m and "norms" in new_m:
-        old_m["norms"] = list(old_m["norms"]) + list(new_m["norms"])
 
     with open(old_metrics_path, "wb") as f:
         pickle.dump(old_m, f)
@@ -161,6 +165,7 @@ def main(argv=None):
                 d=config.get("analysis_d", 10),
                 device=device,
                 layer_idx=layer_idx,
+                sample_indices=config.get("reference_indices"),
                 hook_point="hook_resid_post",
             )
             with open(exp_dir / f"final_geometry_layer{layer_idx}.pkl", "wb") as f:
@@ -175,6 +180,7 @@ def main(argv=None):
             N=config.get("analysis_N", 200),
             k=config.get("analysis_k", 15),
             d=config.get("analysis_d", 10),
+            sample_indices=config.get("reference_indices"),
             device=device,
         )
         final_geometries = {0: final_geometry}

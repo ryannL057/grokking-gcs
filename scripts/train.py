@@ -19,6 +19,10 @@ parser.add_argument(
     action='store_true',
     help='Print the resolved configuration and schedule without training',
 )
+parser.add_argument(
+    '--legacy-split-rng', action='store_true',
+    help='Use the historical CPU random stream for the split before model initialization.',
+)
 parser.add_argument('--threads', type=int, default=1)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -37,6 +41,11 @@ else:
     else:
         config_path = args.config
     config = json.loads(config_path.read_text())
+    if args.run:
+        indices = json.loads((root / 'configs/reference_indices.json').read_text())
+        config['reference_indices'] = indices[args.run]
+    if args.run or args.legacy_split_rng:
+        config['legacy_split_rng'] = True
     if args.dry_run:
         print(
             json.dumps(

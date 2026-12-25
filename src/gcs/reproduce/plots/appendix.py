@@ -78,6 +78,7 @@ def save(fig, out):
 
 # ---------------------------------------------------------------- Figure 4: probe positions
 def probe_positions(ms):
+    plt.rcParams['hatch.linewidth'] = 0.6
     D = ms / 'source_data/reviewed_display_repairs'
     rows = list(csv.DictReader((D / 'probe_aggregate.csv').open()))
     index = {(r['path'], r['probe_comparison']): r for r in rows}
@@ -112,7 +113,6 @@ def probe_positions(ms):
     axes[0].axhline(0, color=CONTROL, lw=0.5)
     axes[1].set_ylim(0, 0.62)
     axes[1].set_yticks([0, 0.2, 0.4, 0.6])
-    plt.rcParams['hatch.linewidth'] = 0.6
     handles = [
         Patch(facecolor=CONTROL, edgecolor=CONTROL, label='Operand positions'),
         Patch(facecolor='white', edgecolor=CONTROL, hatch='//////', label='All positions'),
@@ -418,7 +418,6 @@ def attention_maps(ms):
 
     d = np.load(ms / 'source_data/reviewed_appendix_figures/attention_maps.npz', allow_pickle=True)
     maps, epochs = d['attention_maps'], d['phase_epochs']
-    names = ['Initial', 'First valley', 'Peak', 'Second valley', 'Final']
     cmap = LinearSegmentedColormap.from_list('attn', ['#FFFFFF', ATTENTION, '#4A1800'])
     nh, nc = maps.shape[1], maps.shape[0]
     fig, axes = plt.subplots(nh, nc, figsize=(W, 4.9))
@@ -442,7 +441,7 @@ def attention_maps(ms):
                 ax.set_ylabel(f'Head {h}\nOperand $b$', labelpad=2)
             if h == nh - 1:
                 ax.set_xlabel('Operand $a$', labelpad=2)
-        axes[0, c].set_title(f'{names[c]}\nepoch {epochs[c]:,}', fontsize=9, pad=4)
+        axes[0, c].set_title(f'Epoch {epochs[c]:,}', fontsize=9, pad=4)
     cax = fig.add_axes([0.89, 0.08, 0.016, 0.84])
     cb = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
     cb.outline.set_linewidth(0.5)

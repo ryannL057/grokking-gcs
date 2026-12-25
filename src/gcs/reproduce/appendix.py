@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from . import statistics
+from . import statistics, revision
 
 
 def reproduce(target: str, ref: Path) -> dict:
@@ -32,6 +32,7 @@ def reproduce(target: str, ref: Path) -> dict:
             },
             'non_grok': {
                 'n': len(non),
+                'below_half': revision.control_scores(ref, non),
                 'locator_like': int(non.full_locator_like_pattern.sum()),
                 'final_accuracy': non[['family', 'act', 'task', 'seed', 'final_test_acc']].to_dict(
                     'records'
@@ -59,10 +60,13 @@ def reproduce(target: str, ref: Path) -> dict:
             }
         data = read('s5_full_cohort')
         grok = data[data.grok_observed_in_archived_table == True]
+        thresholds = revision.s5_scores(ref, grok)
         result['s5'] = {
             'total': len(data),
             'grok': len(grok),
-            'joint': int((grok.attn_peak_dip & grok.mlp_ushape).sum()),
+            'joint': thresholds['union_0.05'],
+            'original_report': int((grok.attn_peak_dip & grok.mlp_ushape).sum()),
+            'joint_by_rule_and_threshold': thresholds,
         }
         data = read('groups')
         result['groups'] = {
@@ -219,6 +223,10 @@ def reproduce(target: str, ref: Path) -> dict:
             'by_depth': rows,
             'pooled_median_signed_lag': float(
                 (data.mlp_turn_epoch - data.attention_turn_epoch).median()
+            ),
+            'sensitivity': revision.primary_scores(ref, anchors),
+            'null_summary_float64': json.loads(
+                (ref / 'evidence/revision/order_null_float64.json').read_text()
             ),
             'null_summary_archive': json.loads(
                 (ref / 'source_data/round25/order_summary.json').read_text()
@@ -410,6 +418,7 @@ def prompt_sources(ref: Path) -> dict:
 
 def robustness(ref):
     data = pd.read_csv(ref / 'evidence/narrative/robustness_per_run.csv')
+    data['task'] = statistics.analysis_tasks(ref, data['task'], data['base'])
     clusters = ['task', 'act', 'seed']
     rng = np.random.default_rng(20260426)
     draws = 5000

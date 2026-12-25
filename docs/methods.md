@@ -1,10 +1,12 @@
 # Numerical conventions
 
-Models and GCS calculations use float64. Training uses full-batch AdamW. This page describes the reference graph, path definitions, timing rules and intervention budgets used in the paper. Original source records are in `manifests/code_provenance.json`.
+Training, weight storage and accuracy evaluation use float64. For the 104 primary trajectories, the original pairwise scorer cast the model and reference to float32 before computing responses and alignments. The released pairwise scorer operates in float64. Both use a norm floor of 1e-8 and a float64 eigenspectrum. The batched checks used a floor of 1e-12. Each norm is floored separately before multiplying the two norms. See [precision and coverage](known_gaps.md#precision-and-reference-choice) and [source records](../manifests/code_provenance.json).
 
-The main modular tasks use modulus 113, three tokens `[a,b,=]`, a 30% training split, width 128, four heads, MLP width 512, learning rate 0.001, weight decay 1, and AdamW betas `(0.9,0.98)`. Division excludes zero divisors. Primary configurations span one to three layers and ReLU/GELU/SiLU. The finite manifest, rather than a complete Cartesian product, defines the 104 grok-observed runs.
+The modular tasks use modulus 113, three tokens `[a,b,=]`, a 30% training split, width 128, four heads and MLP width 512. Division excludes zero divisors. All 104 primary runs use full-batch AdamW with betas (0.9, 0.98) and no LayerNorm. The usual learning rate and weight decay are 0.001 and 1.0. The [training guide](experiments.md#train-a-paper-configuration) lists six exceptions. Runs span one to three layers and ReLU, GELU and SiLU.
 
 ## Geometry and paths
+
+Named runs use the 200 training inputs saved for the last measured block, in their original order. The reference comes from the endpoint in 101 runs and from epoch 20,000 in the other three. See [reference inputs](data.md#reference-inputs-and-rescoring).
 
 The standard reference has `N=200`, `k=15`, and `d=8`. Euclidean nearest neighbors and centered-neighborhood SVD define a fixed graph and local tangent bases. A graph edge exists if **either** directed neighbor relation exists; each unordered edge is evaluated once. The connectivity matrix is symmetric with unit diagonal.
 
@@ -20,7 +22,7 @@ The grok anchor is the epoch of the largest finite-difference test-accuracy incr
 
 Attention rise/fall selects its peak in `[0.9,1.1] × t_grok` and requires both changes to be at least 5% of the full trajectory span. MLP fall/recovery uses the pre-grok trough, requires a fall of at least 10%, and a recovery **strictly greater than** 10% of the full span. Display smoothing and normalization do not enter these numerical decisions. Joint counts mean intersection of positives, not agreement of Boolean verdicts.
 
-Regular checkpoints precede that iteration's update. The final checkpoint is saved after all updates and is labeled `total_epochs - 1`. This convention is preserved; treating the label as an update count can introduce an off-by-one budget error.
+In 90 runs, regular checkpoints precede the update with that epoch label. In the other 14, training metrics precede the update and test metrics and weights follow it. Their configs set `record_after_update`. A stage endpoint always follows its last update. The field `completed_updates` records the actual count in newly saved checkpoints.
 
 ## Interventions and freeze budgets
 

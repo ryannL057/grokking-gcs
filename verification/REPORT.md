@@ -1,16 +1,19 @@
 # Verification
 
-The repository is checked with Python 3.11. The [GitHub workflow](../.github/workflows/verify.yml) runs two jobs: saved-result reproduction and model tests.
+The following local checks used Python 3.11 on CPU and a wheel built from a clean export of the repository on 24 December 2026. The [test workflow](../.github/workflows/verify.yml) also defines automated checks for pushes and pull requests.
 
 | Check | Result |
 |---|---|
-| Test suite | 100 passed locally and in GitHub Actions |
-| Bundled inputs | 519 files verified by size and SHA-256 |
+| Test suite | 110 passed |
+| Bundled inputs | 525 files verified by size and SHA-256 |
 | All paper targets | 40 passed, one incomplete, zero failed |
-| README examples | Figure/table output, checkpoint GCS, component resets and the five-epoch training demo completed |
-| Package installation | Built and installed the wheel; the examples imported that installation |
+| Additional analyses | All 198 reference values matched |
+| Figures and tables | All 29 numbers, titles and page locations checked against the paper |
+| Examples | Checkpoint GCS and reset accuracies within their stated tolerances, five-epoch training demo completed |
 
-The response-norm target is the one incomplete result. The full reproduction command returns `1` for it; the workflow checks that this is the only incomplete target and that every supported target passes. Details are in [coverage and limitations](../docs/known_gaps.md).
+For the 11 figures included in the manuscript as PDFs, we compared the regenerated figures with the paper assets rendered at 180 dpi using the same font files. The pixels matched for all 11. Figures 6–8 replot the saved numerical series on new canvases. The paper uses raster images with different resolutions. Fonts and file hashes may vary across systems.
+
+The response-norm check lacks the 19,200 original values. The full command returns exit code 1 for this single incomplete result. See [coverage and limitations](../docs/known_gaps.md).
 
 ## Run the checks
 
@@ -18,15 +21,14 @@ The response-norm target is the one incomplete result. The full reproduction com
 python -m pip install -r requirements/test.txt
 python scripts/verify_artifacts.py
 python -m pytest -q
+python arxiv_additions/appendix_e.py --check
 python scripts/reproduce.py --all --output outputs/verification
 ```
 
-Use a new output directory for each run. The [reproduction report](reproduction.json) records the saved-result checks, and [results.json](results.json) records the environment and example checks. Current hosted runs are listed in [GitHub Actions](https://github.com/ryannL057/grokking-gcs/actions/workflows/verify.yml).
+Use a fresh output directory for each run. The [reproduction report](reproduction.json) records each target and its output hashes. The [test record](results.json) gives the environment, example results and replay errors.
 
-## Model compatibility
+## Training checks
 
-The TransformerLens adapter was compared across 72 combinations of depth, activation, LayerNorm and attention interpolation, including checkpoint loading, forward outputs and path Jacobian-vector products. Additional checks covered the MLP variants, short training runs, Fourier measurements and centroid alignment. A checkpoint example was also tested on an RTX 4090 with PyTorch 2.7.1+cu126. These earlier model checks are retained in [the compatibility record](model_compatibility.json).
+We replayed the first 202 full-batch updates of three runs on CPU, comparing the saved weights at labels 0 and 200. The runs were one-layer ReLU addition with seed 42, one-layer GELU addition with seed 777 and three-layer ReLU multiplication with seed 777 (archived as addition). The maximum absolute weight error at label 200 was below 1e-11 in each case. For these short checks we reduced the subsequent geometry to 12 prompts. The full runs use 200.
 
-The model environment pins `datasets==4.0.0` and `pyarrow==20.0.0` for compatibility with NumPy 1.26.4. Other tested versions are listed in `requirements/`.
-
-These checks cover the bundled results, implementations and examples. The full historical training and intervention cohorts were not rerun for this release.
+Short checks leave uncertainty about later training, particularly for the 17 reconstructed configurations. The [earlier adapter checks](model_compatibility.json) cover model compatibility. The complete training and intervention cohorts were not rerun for this release.

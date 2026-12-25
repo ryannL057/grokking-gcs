@@ -68,6 +68,7 @@ def load_checkpoint(checkpoint_path, device='cuda:0'):
         act_type=act_type,
         use_cache=False,
         use_ln=use_ln,
+        attention_rate=config.get('attention_rate', 1.0),
     ).to(device=device,dtype=torch.float64)
 
     model.load_state_dict(model_state)

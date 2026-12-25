@@ -298,7 +298,7 @@ def load_checkpoint(path: Path, device: str):
         act_type=cfg.get('act_type', 'SiLU'),
         use_cache=False,
         use_ln=cfg.get('use_ln', False),
-        attention_rate=cfg.get('attention_rate', 1.0) or 1.0,
+        attention_rate=cfg.get('attention_rate', 1.0),
     ).to(device)
     model.load_state_dict(payload['model_state_dict'])
     model.eval()
@@ -914,7 +914,7 @@ def main():
                 act_type=base_cfg.get('act_type', 'SiLU'),
                 use_cache=False,
                 use_ln=base_cfg.get('use_ln', False),
-                attention_rate=base_cfg.get('attention_rate', 1.0) or 1.0,
+                attention_rate=base_cfg.get('attention_rate', 1.0),
             ).to(device)
             model.load_state_dict(state_dict)
             model.eval()

@@ -229,7 +229,8 @@ def basic_training_loop(model, train_data, test_data, total_epochs=15000,
                         device='cuda:0', verbose=True, checkpoint_callback=None,
                         start_epoch=0, optimizer_state_dict=None,
                         max_grad_norm=None, wd_attn=None, wd_mlp=None,
-                        augment_swap=False):
+                        augment_swap=False, optimizer_type='AdamW', betas=(0.9, 0.98),
+                        record_after_update=False):
     """
     Basic training loop with optional checkpoint callbacks.
 
@@ -250,6 +251,8 @@ def basic_training_loop(model, train_data, test_data, total_epochs=15000,
         wd_attn: Per-group weight decay for attention params (None = use weight_decay)
         wd_mlp: Per-group weight decay for MLP params (None = use weight_decay)
         augment_swap: If True, train on both (a,b) and (b,a) with same label
+        record_after_update: For legacy runs only, evaluate the test set and save
+            weights after the update. Training metrics still precede the update.
 
     Returns:
         TrainingMetrics: Recorded training metrics
@@ -257,6 +260,7 @@ def basic_training_loop(model, train_data, test_data, total_epochs=15000,
     from tqdm.auto import tqdm
 
     optimizer = create_optimizer(model, lr=lr, weight_decay=weight_decay,
+                                 optimizer_type=optimizer_type, betas=betas,
                                  wd_attn=wd_attn, wd_mlp=wd_mlp)
     if optimizer_state_dict is not None:
         optimizer.load_state_dict(optimizer_state_dict)
@@ -270,15 +274,28 @@ def basic_training_loop(model, train_data, test_data, total_epochs=15000,
 
     loss_fn = full_loss_with_swap if augment_swap else full_loss
 
+    def update(loss):
+        loss.backward()
+        if max_grad_norm is not None:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm)
+        optimizer.step()
+        optimizer.zero_grad()
+
     for epoch in tqdm(range(start_epoch, total_epochs), desc="Training", disable=not verbose):
         model.train()
         train_loss = loss_fn(model, train_data, device)
 
-        if epoch % record_frequency == 0:
+        record = epoch % record_frequency == 0
+        if record:
             with torch.no_grad():
                 model.eval()
-                test_loss = full_loss(model, test_data, device)
                 train_acc = full_accuracy(model, train_data, device)
+
+        if record and record_after_update:
+            update(train_loss)
+        if record:
+            with torch.no_grad():
+                test_loss = full_loss(model, test_data, device)
                 test_acc = full_accuracy(model, test_data, device)
                 param_norm, param_norm_attn, param_norm_mlp = compute_parameter_norm_components(model)
 
@@ -294,11 +311,8 @@ def basic_training_loop(model, train_data, test_data, total_epochs=15000,
                 if checkpoint_callback is not None:
                     checkpoint_callback(model, epoch, metrics)
 
-        train_loss.backward()
-        if max_grad_norm is not None:
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm)
-        optimizer.step()
-        optimizer.zero_grad()
+        if not (record and record_after_update):
+            update(train_loss)
 
     if verbose:
         final_test_acc = full_accuracy(model, test_data, device)

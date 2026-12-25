@@ -4,6 +4,8 @@ This guide covers training runs, ablations and component interventions. For figu
 
 ## Train a paper configuration
 
+Named runs (`--run`) draw the training split from the global CPU random stream before initializing the model. Custom runs (`--config`) use an independent generator for the same split by default. Pass `--legacy-split-rng` to a custom run to restore the historical initialization sequence. The optimizer, Adam betas and gradient clipping follow `optimizer`, `betas` and `grad_clip` in the config.
+
 ```bash
 python scripts/train.py --list
 python scripts/train.py --run 1l_gelu_add_s42 --dry-run
@@ -11,9 +13,11 @@ python scripts/train.py --run 1l_gelu_add_s42 --device cuda:0 \
   --output data/experiments/gelu_1layer_add_p113_s42_20260301_041540
 ```
 
-`--list` shows all 104 run IDs; `--dry-run` prints a run's configuration and checkpoint/GCS schedules. Named runs use the paper's integrated trainer, including post-training reference construction without an extra seed reset. In uninterrupted runs, multi-layer geometries are built in layer order and the canonical outputs measure the last block. The five-epoch `configs/demo.json` example provides a shorter execution check.
+`--list` shows all 104 run IDs. Use `--dry-run` to see the resolved config, reference indices and training schedule. Each named run scores the last block with the original ordered training inputs. The three-layer IDs ending in `add_s777` use epoch 20,000 for the reference and keep the final weights at 29,999. The other 101 use the training endpoint. For a short execution check, use `configs/demo.json`.
 
-Two reconstructed configurations, `2l_relu_add_s777` and `3l_relu_add_s777`, follow their stored task labels. Running them as written trains addition. The archived models learned multiplication. See [the task corrections](../arxiv_additions/README.md#two-relabeled-runs) before rerunning these experiments.
+The six two- and three-layer IDs ending in `add_s777` use learning rate 0.0005. The three-layer runs clip the gradient norm at 1.0. The two-layer GELU run does so too and uses weight decay 1.5. Its settings come from the training log. The other five are reconstructions from short replays. Both ReLU configs in this group train multiplication. The IDs keep the archived labels for joining records. See [task corrections](../arxiv_additions/README.md#two-relabeled-runs).
+
+The 14 runs with `record_after_update` save the first update as checkpoint zero. Their `initial.pth` holds the untrained model. For the other 90 runs the regular epoch-zero checkpoint already contains untrained weights. In the archive, checkpoint zero of `2l_relu_add_s777` came from a division run. New training uses multiplication throughout. The archived trajectory retains that point. Removing it leaves the joint count unchanged.
 
 For cohort experiments, place each run under `data/` followed by its `historical_directory` in `manifests/primary_runs.json`. This snippet prints the commands for all runs:
 

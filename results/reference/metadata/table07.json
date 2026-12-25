@@ -1,10 +1,26 @@
 {
-  "kind":"Recorded author wall-clock measurements transcribed from Appendix A; not newly benchmarked",
-  "hardware":"Single NVIDIA GeForce RTX 4090, 24 GB",
-  "rows":[
-    {"stage":"Training 1L","epochs":20000,"approx_minutes":19,"note":"Full-batch AdamW"},
-    {"stage":"Reference geometry","approx_minutes":2,"note":"N=200, k=15, d=8"},
-    {"stage":"GCS extraction","checkpoints":100,"approx_minutes":28,"note":"Three paths, JVP"},
-    {"stage":"Total","approx_minutes":49,"note":"Per representative run"}
+  "kind": "Appendix A, Table 7. Ranges from file timestamps for four single-layer runs.",
+  "hardware": "Single NVIDIA GeForce RTX 4090, 24 GB",
+  "rows": [
+    {
+      "stage": "Training",
+      "wall_time": "8.9–11.2 min",
+      "note": "20,000 full-batch AdamW updates"
+    },
+    {
+      "stage": "Reference geometry",
+      "wall_time": "about 1 s",
+      "note": "N=200, k=15, d=8"
+    },
+    {
+      "stage": "GCS extraction",
+      "wall_time": "19.5–23.4 min",
+      "note": "100 checkpoints, three paths"
+    },
+    {
+      "stage": "Training + GCS",
+      "wall_time": "30.4–34.6 min",
+      "note": "Per run"
+    }
   ]
 }

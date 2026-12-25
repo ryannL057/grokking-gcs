@@ -1,4 +1,4 @@
-"""Figure 4 for the conservative camera-ready revision (2026-11-03).
+"""Figure 3. Panel c uses the four-matrix attention reset.
 
 Derived from plot_functional_compatibility_round58_subcap.py (figure_simplify round, 2026-11-01),
 which produced the current figure. Panels a and b (activation patching) are drawn by the
@@ -153,7 +153,7 @@ def main():
     }
 
     plt.rcParams.update({
-        'font.family': 'Times New Roman', 'font.size': 9,
+        'font.size': 9,
         'axes.labelsize': 9, 'axes.titlesize': 9,
         'xtick.labelsize': 8.5, 'ytick.labelsize': 8.5,
         'axes.linewidth': .65, 'pdf.fonttype': 42,

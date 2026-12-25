@@ -3,13 +3,13 @@
     "source": "core/data.py",
     "source_sha256": "f58df04235ebeacf5a61df41988d24d9edc2af39a811fcc147ba869e20634de7",
     "destination": "src/gcs/core/data.py",
-    "changes": "Import namespace only; algorithm unchanged."
+    "changes": "Package imports. Optional historical split RNG before model initialization."
   },
   {
     "source": "core/training.py",
     "source_sha256": "0f6e82e90fbdfaf05bc782aaadbfb03c54536a46d9afe5a7f6713e663676b148",
     "destination": "src/gcs/core/training.py",
-    "changes": "Import namespace only; algorithm unchanged."
+    "changes": "Package imports. Use the requested optimizer and betas. Support post-update test records and checkpoints."
   },
   {
     "source": "core/__init__.py",
@@ -40,13 +40,13 @@
     "source": "analysis/geometry.py",
     "source_sha256": "61829457c194746c78624a2dc414ff328903f44c3e2dc4d138b7795f67801f2e",
     "destination": "src/gcs/analysis/geometry.py",
-    "changes": "Import namespace only; algorithm unchanged."
+    "changes": "Package imports. Allow explicit ordered training indices for archived references."
   },
   {
     "source": "analysis/paths.py",
     "source_sha256": "5dd8b5e38775f177936d76aecca5b8d5920b8df8d9d0efb9e7e0438a32e46eb9",
     "destination": "src/gcs/analysis/paths.py",
-    "changes": "Import namespace only; algorithm unchanged."
+    "changes": "Package imports. Use the target block normalizations when LayerNorm is enabled."
   },
   {
     "source": "analysis/gmn_tsa.py",
@@ -173,7 +173,7 @@
     "source": "scripts/reanalyze_gcs.py",
     "source_sha256": "3e22a42dc3e8745b49c0d8225529515ffb40fd558e8fa436dacf1c2b9985b226",
     "destination": "src/gcs/legacy/reanalyze_gcs.py",
-    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained.",
+    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained. Honor the configured attention interpolation at checkpoint load.",
     "release_corrections": "Enforce float64 before state loading, including standalone processes."
   },
   {
@@ -331,7 +331,7 @@
     "source": "scripts/checkpoint_surgery_modular.py",
     "source_sha256": "5d884ba8e51180cabcd0f0ec61d06ee7bd4e824784c5ba1d11ec8423f84b3d59",
     "destination": "src/gcs/legacy/checkpoint_surgery_modular.py",
-    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained."
+    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained. Preserve zero attention rate during checkpoint loads and resets."
   },
   {
     "source": "scripts/activation_patch_commutative.py",
@@ -349,7 +349,7 @@
     "source": "scripts/train_transformer.py",
     "source_sha256": "a555269ad2cc8b4d0e04575773963e089b40bb5f1ed7d61db6d47c1f91b80c8e",
     "destination": "src/gcs/legacy/train_transformer.py",
-    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained.",
+    "changes": "Namespace and explicit data-root portability; remove manuscript-only styling hook. Scientific routines retained. Restore split RNG, record timing, optimizer parameters, reference epochs and ordered prompt indices for named runs.",
     "release_corrections": "Add explicit config/checkpoint/GCS schedules and configurable canonical-layer alias; named primary wrapper selects last layer while retaining all-layer geometry construction order."
   },
   {
@@ -440,7 +440,7 @@
     "source": "scripts/resume_training.py",
     "source_sha256": "4a9f7440148ec2c3b7b8b12e82d205d93eb540f51df9824a55542702d3ab7acc",
     "destination": "src/gcs/legacy/resume_training.py",
-    "changes": "Package imports, callable argument parser, explicit GCS schedule. Original reseed, fresh optimizer and last-layer reference sequence preserved."
+    "changes": "Package imports, callable argument parser, explicit GCS schedule. Original reseed, fresh optimizer and last-layer reference sequence preserved. Pass optimizer parameters and ordered indices through restarts and merge component norm records."
   },
   {
     "source": "scripts/systematic_grokalign_comparison.py",

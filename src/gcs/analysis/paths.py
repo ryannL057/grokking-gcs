@@ -58,43 +58,24 @@ def create_path_forward_function(model, start_hook, end_hook, target_layer=0):
         if target_layer < len(model.blocks):
             block = model.blocks[target_layer]
 
-            if start_hook == 'hook_resid_pre':
+            if start_hook in ('hook_resid_pre', 'hook_resid_mid'):
+                # The MLP path includes attention and both pre-normalizations.
                 x_start = block.hook_resid_pre(x)
-
+                attn_in = block.ln1(x_start) if getattr(model, 'use_ln', False) else x_start
+                attn_out = block.hook_attn_out(block.attn(attn_in))
                 if end_hook == 'hook_attn_out':
-                    attn_out = block.hook_attn_out(block.attn(x_start))
                     return attn_out[:, -1, :].squeeze(0)
 
-                attn_out = block.hook_attn_out(block.attn(x_start)) # (1, 3, 128)
                 x_mid = block.hook_resid_mid(x_start + attn_out)
-
                 if end_hook == 'hook_resid_mid':
                     return x_mid[:, -1, :].squeeze(0)
 
-                mlp_out = block.hook_mlp_out(block.mlp(x_mid))
-
+                mlp_in = block.ln2(x_mid) if getattr(model, 'use_ln', False) else x_mid
+                mlp_out = block.hook_mlp_out(block.mlp(mlp_in))
                 if end_hook == 'hook_mlp_out':
                     return mlp_out[:, -1, :].squeeze(0)
-
-                x_final = block.hook_resid_post(x_mid + mlp_out) # (1, 3, 128)
-
                 if end_hook == 'hook_resid_post':
-                    return x_final[:, -1, :].squeeze(0) # (1, 128)
-
-            elif start_hook == 'hook_resid_mid':
-                # First execute to resid_mid
-                x_start = block.hook_resid_pre(x)
-                attn_out = block.hook_attn_out(block.attn(x_start))
-                x_mid = block.hook_resid_mid(x_start + attn_out)
-
-                mlp_out = block.hook_mlp_out(block.mlp(x_mid))
-
-                if end_hook == 'hook_mlp_out':
-                    return mlp_out[:, -1, :].squeeze(0)
-
-                x_final = block.hook_resid_post(x_mid + mlp_out)
-                if end_hook == 'hook_resid_post':
-                    return x_final[:, -1, :].squeeze(0)
+                    return block.hook_resid_post(x_mid + mlp_out)[:, -1, :].squeeze(0)
 
         # Continue through remaining layers
         for layer_idx in range(target_layer + 1, len(model.blocks)):

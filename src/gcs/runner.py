@@ -32,6 +32,7 @@ def dataset(config: dict):
         seed=config['seed'],
         task=config['task'],
         device=config.get('device', 'cpu'),
+        legacy_split_rng=config.get('legacy_split_rng', False),
     )
 
 
@@ -70,7 +71,7 @@ def train(config: dict, output: Path, *, device: str = 'cpu') -> dict:
         save(
             output / 'checkpoints' / f"{config['act_type'].lower()}_epoch_{epoch:05d}.pth",
             epoch,
-            epoch,
+            epoch + int(config.get("record_after_update", False)),
         )
 
     metrics = basic_training_loop(
@@ -83,7 +84,11 @@ def train(config: dict, output: Path, *, device: str = 'cpu') -> dict:
         record_frequency=config['record_frequency'],
         device=device,
         verbose=False,
+        record_after_update=config.get('record_after_update', False),
         checkpoint_callback=checkpoint,
+        optimizer_type=config.get('optimizer', 'AdamW'),
+        betas=tuple(config.get('betas', (0.9, 0.98))),
+        max_grad_norm=config.get('grad_clip'),
     )
     epoch = config['total_epochs'] - 1
     final = output / 'checkpoints' / f"{config['act_type'].lower()}_epoch_{epoch:05d}.pth"
@@ -95,7 +100,11 @@ def train(config: dict, output: Path, *, device: str = 'cpu') -> dict:
         'final_checkpoint': str(final.resolve()),
         'epochs': config['total_epochs'],
         'final_test_accuracy': full_accuracy(model, test_data, device),
-        'checkpoint_epoch_note': 'Regular records precede that iteration update; final record follows all updates.',
+        'checkpoint_epoch_note': (
+            'Regular records follow the update at the labeled epoch.'
+            if config.get('record_after_update')
+            else 'Regular records precede the update. The last checkpoint follows all updates.'
+        ),
     }
     (output / 'run.json').write_text(json.dumps(result, indent=2) + '\n')
     return result

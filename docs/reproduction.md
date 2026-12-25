@@ -9,7 +9,7 @@ python scripts/reproduce.py --list
 python scripts/reproduce.py --target fig01 --target tab01 --output outputs/figure-table-check
 ```
 
-Repeat `--target` to select several results. The [result index](coverage.md) lists every figure, table and appendix analysis. Inputs are read from `results/reference/` after their sizes and SHA-256 checksums are checked; `scripts/verify_artifacts.py` also checks the configs and example weights.
+Repeat `--target` to select several results. The [result index](coverage.md) lists every figure, table and appendix analysis. The commands verify the size and SHA-256 checksum of each required input, including the [task corrections](data.md#manuscript-version) where applicable. `scripts/verify_artifacts.py` also checks the configs and example weights.
 
 To check every registered result:
 
@@ -44,9 +44,26 @@ These commands use saved trajectories, measurements or metadata. The calculation
 
 The order statistic is recomputed from all 104 trajectories. Its order-null comparison uses the saved summary because individual draws were not retained. Reference-variant reports give each path's positive count and their intersection separately.
 
+## Sensitivity checks
+
+```bash
+python scripts/reproduce.py --target app_order --target app_endpoints --target app_scope --output outputs/sensitivity
+```
+
+| Output field | What to check |
+|---|---|
+| `app_order.json → sensitivity.counts` | Joint positives out of 104 under archived scores (93), pairwise float64 (93) and the three endpoint replacements (92) |
+| `sensitivity.changed_flags_on_nine_threshold_pairs` | Any run and threshold pair with a different decision on either path |
+| `sensitivity.upturn_changes` | Attention and MLP epochs for the four runs where an upturn moved |
+| `null_summary_archive` and `null_summary_float64` | Saved order-null results for both precisions |
+| `app_endpoints.json → non_grok.below_half` | Four rescored runs among six controls, with both sets of outcomes |
+| `app_scope.json → s5` | Five positives at 5% and four at 10%, out of the five runs that grok |
+
+These commands evaluate the criteria on [saved checkpoint scores](data.md#reference-inputs-and-rescoring). They require no model weights. The [limitations](known_gaps.md) explain which comparisons remain sensitive to the measurement protocol.
+
 ## Additional controls
 
-Replot the dimension and sample-size sweeps with `python scripts/reproduce.py --target fig06 --target fig07 --output outputs/ablations`. Each figure is saved as PDF, PNG and SVG. The original arrays and conversion records are bundled in `results/reference/evidence/ablations`.
+Figures 6–8 replot the original curves on new canvases. Their typography and image dimensions differ from the manuscript rasters. Replot the dimension and sample-size sweeps with `python scripts/reproduce.py --target fig06 --target fig07 --output outputs/ablations`. Each figure is saved as PDF, PNG and SVG. The original arrays and conversion records are bundled in `results/reference/evidence/ablations`.
 
 Check the neighbor-label and uniform-attention records with:
 
@@ -57,9 +74,21 @@ python scripts/reproduce.py --target gap_reference_sampling \
 
 Both commands return exit code `0` when successful; the `gap_` names are retained for compatibility. The neighbor report separates recomputed per-input means from the saved random baseline. The uniform-attention report lists each run's configured horizon, last checkpoint, accuracy and GCS intervals, and threshold observations. For logs that begin above 0.95, `threshold_status` is `left_censored` and `threshold_epoch` is null: the original crossing time is unknown.
 
+## Resetting and freezing attention
+
+Run both comparisons on the same 17 one-layer addition and multiplication runs.
+
+```bash
+python scripts/reproduce.py --target tab15 --target tab03 --output outputs/reset-and-freeze
+```
+
+- **Reset.** In `tab15.csv`, read `mean_drop` for `reset_attn` (0.398) and `reset_mlp` (0.031). The final model's other parameters stay fixed.
+- **Freeze.** In `tab03.json`, `successes.L_attn_frozen` is 17. Training resumes at t⁻ with attention fixed. The embeddings, MLP and unembedding can adapt. The CSV lists only the six arms in Table 3.
+- **Earlier start.** From the MLP coherence trough, 15 runs reach 99% within budget with the t⁻ MLP frozen (`LV`), 12 with all weights trainable (`V_unfrozen`), 3 with the trough MLP frozen (`VV`) and 4 with the initial MLP frozen (`0V`).
+
 ## Reading the outputs
 
-Table 12 exports unrounded accuracy endpoints. For the CKA window, `0.9423873424530028 - 0.1315583437681198 = 0.810828998684883`, or `0.811` to three decimals. The current manuscript reports `0.810`, the difference between its displayed endpoints `0.942` and `0.132`. Compute differences before rounding when using the exported values; the archived endpoints are unchanged.
+Table 12 exports the unrounded accuracy endpoints. For the CKA window, `0.9423873424530028 - 0.1315583437681198 = 0.810828998684883`, or 0.81 to two decimal places.
 
 Each run writes `report.json` with per-target status, output hashes and elapsed time. `passed` means the calculation listed above completed successfully. Missing inputs are marked `incomplete`; corrupt inputs or runtime errors are marked `failed`. Either gives a nonzero process exit code. Model analysis and new training are separate steps, described below and in the [experiment guide](experiments.md).
 

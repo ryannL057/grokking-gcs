@@ -26,5 +26,6 @@
   "act_type": "SiLU",
   "use_ln": false,
   "total_epochs": 20000,
-  "device": "cpu"
+  "device": "cpu",
+  "record_after_update": true
 }

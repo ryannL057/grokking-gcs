@@ -6,7 +6,9 @@ Ruian Lei, Ruoxi Jiang, Marley M. B. R. Vellasco, M. Tanveer, and Zenglin Xu.
 
 How does a network move from memorizing examples to learning a reusable rule for unseen input pairs? We study grokking in modular arithmetic, asking where in the network, and when during training, to look for the changes that accompany generalization.
 
-Geometric Coherence Score (GCS) compares local responses across neighboring inputs, separately for attention and MLP outputs. It gives a retrospective view of training using a reference defined by the final model, without first reconstructing the learned algorithm.
+Geometric Coherence Score (GCS) compares local responses across neighboring inputs, separately for attention and MLP outputs. It gives a retrospective view of training using a fixed reference drawn from late training, without first reconstructing the learned algorithm.
+
+In 17 one-layer addition and multiplication runs, replacing the final model's attention weights with earlier weights cost 40 percentage points of test accuracy on average. Replacing the MLP weights from the same checkpoint cost 3 points. Yet all 17 runs reached 99% test accuracy when training resumed at that checkpoint with attention frozen and the other weights free to adapt. [Reproduce both experiments](docs/reproduction.md#resetting-and-freezing-attention).
 
 [GCS from scratch](examples/gcs_from_scratch.ipynb) · [Figures and tables](#reproduce-figures-and-tables) · [GCS and interventions](#measure-gcs-and-reset-a-component) · [Training](#train-a-model) · [Paper result index](docs/coverage.md)
 
@@ -27,6 +29,8 @@ python -m pip install --no-deps .
 
 ## Reproduce figures and tables
 
+The commands below follow the 38-page December revision of the NeurIPS paper.
+
 Start with Figure 1 and Table 1:
 
 ```bash
@@ -37,6 +41,8 @@ python scripts/reproduce.py --target fig01 --target tab01 --output outputs/quick
 The command reads the bundled numerical results and writes Figure 1 as PDF, PNG and SVG, and Table 1 as CSV and JSON. Summing the table's depth rows gives 94/104 runs meeting the attention criterion, 103/104 meeting the MLP criterion, and 93/104 meeting both.
 
 Use `python scripts/reproduce.py --list` to find another result, then select it with `--target`. Choose a new output directory each time. The [paper result index](docs/coverage.md) maps IDs to figures, tables and appendix analyses; the [reproduction guide](docs/reproduction.md) explains the calculations and output reports.
+
+The [sensitivity checks](docs/reproduction.md#sensitivity-checks) compare the recorded scores with float64 scores at all 14,662 checkpoints. Both give 93/104. Using the training endpoint as the reference in the three runs with an earlier reference gives 92/104.
 
 ## Measure GCS and reset a component
 
@@ -95,13 +101,13 @@ One response-norm control remains incomplete: its historical summary is included
 
 ## Additional analyses and corrected task labels
 
-The [additional analyses](arxiv_additions/README.md) compare MLP coherence with tangent-kernel and stiffness measures, report reset costs at seven checkpoints and give the unscaled scores. The table and appendix numbers in that directory refer to an unpublished draft. We have not posted it to arXiv.
+The [additional analyses](arxiv_additions/README.md) compare MLP coherence with tangent-kernel and stiffness measures, report reset costs at seven checkpoints and give the unscaled scores.
 
 ```bash
 python arxiv_additions/appendix_e.py --check
 ```
 
-Two runs stored as ReLU addition with seed 777 learned multiplication. The main reproduction commands follow the November 2026 NeurIPS manuscript. The command above reports both the original and corrected values for Table 9 and the attention bootstrap interval. [Details and run IDs](arxiv_additions/README.md#two-relabeled-runs).
+Two ReLU runs labeled as addition learned multiplication. Table 9 and the attention bootstrap interval count both under multiplication. The [task corrections](arxiv_additions/README.md#two-relabeled-runs) explain how to trace them back to the raw data.
 
 ## Open directions
 

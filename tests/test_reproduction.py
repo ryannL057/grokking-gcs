@@ -22,6 +22,13 @@ def test_primary_counts_include_all_depths_and_cross_path_controls():
     assert result['mlp_rise_dip'] == 60
     assert result['joint'] == 93
     assert result['by_depth']['2']['n'] == 34
+    for task, expected in [('add', (24, 23, 24, 23)), ('mul', (29, 27, 28, 26))]:
+        row = result['by_task'][task]
+        assert (row['n'], row['attention_rise_dip'], row['mlp_fall_recovery'], row['joint']) == expected
+    changed = [r for r in result['per_run'] if r['task'] != r['analysis_task']]
+    assert len(changed) == 2
+    assert {(r['depth'], r['activation'], r['seed'], r['task'], r['analysis_task'])
+            for r in changed} == {(2, 'ReLU', 777, 'add', 'mul'), (3, 'ReLU', 777, 'add', 'mul')}
 
 
 def test_freeze_counts_are_computed_from_153_raw_records():

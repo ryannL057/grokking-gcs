@@ -1,4 +1,4 @@
-"""Integrated primary protocol: train, then measure without reseeding geometry."""
+"""Train and score a primary run on its reference and checkpoint schedule."""
 
 from pathlib import Path
 import json
@@ -21,6 +21,10 @@ def plan_stages(config: dict, schedule: dict) -> list[int]:
     measurements = schedule['gcs_epochs']
     if not set(measurements) <= set(checkpoints):
         raise ValueError('Every analysis epoch must have a checkpoint')
+    if len(stages) > 1 and config.get('reference_epoch', stages[-1] - 1) != stages[-1] - 1:
+        raise ValueError('Resumed runs build the reference at the final endpoint')
+    if config.get('reference_epoch', stages[-1] - 1) not in checkpoints:
+        raise ValueError('The reference epoch must be retained')
     endpoints = {end - 1 for end in stages}
     if not endpoints <= set(checkpoints):
         raise ValueError('Every training-stage endpoint must be retained')
@@ -63,6 +67,7 @@ def train_primary(config: dict, schedule: dict, output: Path, *, device='cpu') -
         d_model=config['d_model'],
         attention_rate=config.get('attention_rate', 1.0),
         weight_decay=config['weight_decay'],
+        grad_clip=config.get('grad_clip'),
         use_ln=config.get('use_ln', False),
         record_frequency=config['record_frequency'],
         config_overrides=first,
@@ -103,7 +108,10 @@ def train_primary(config: dict, schedule: dict, output: Path, *, device='cpu') -
         'analysis_epochs': scores['epochs'],
         'training_stages': stages,
         'optimizer_restarts': len(stages) - 1,
+        'reference_epoch': config.get('reference_epoch', final_epoch),
         'geometry_rng': (
+            'Archived ordered training indices for the measured block.'
+            if 'reference_indices' in config else
             'Continued training RNG, preserving original per-layer construction order.'
             if len(stages) == 1
             else 'Original resume reseeding/model reconstruction; final reference built only for last block.'

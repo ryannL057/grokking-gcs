@@ -9,6 +9,19 @@ import numpy as np
 import pandas as pd
 
 
+def analysis_tasks(ref: Path, stored: pd.Series, directories: pd.Series) -> pd.Series:
+    """Apply corrections after run matching, so distinct trainings keep their original keys."""
+    path = ref.parents[1] / 'arxiv_additions/appendix_e_data/task_corrections.json'
+    tasks = stored.copy()
+    for row in json.loads(path.read_text())['runs']:
+        source = row['historical_directory']
+        mask = directories.eq(source)
+        if mask.sum() != 1 or tasks.loc[mask].iloc[0] != row['stored_task']:
+            raise ValueError(f'Expected one run with the archived task for {source}')
+        tasks.loc[mask] = row['task']
+    return tasks
+
+
 def primary(ref: Path) -> dict:
     from .null_rules import attention_pass, mlp_pass, detect_grok_epoch
 
@@ -46,6 +59,9 @@ def primary(ref: Path) -> dict:
         saved[data.drop(columns='grok_epoch').columns].sort_values(keys).reset_index(drop=True),
     )
 
+    sources = anchors.loc[pd.MultiIndex.from_frame(data[keys]), 'source'].reset_index(drop=True)
+    data['analysis_task'] = analysis_tasks(ref, data['task'], sources)
+
     def summarize(frame):
         cols = [
             'attention_rise_dip',
@@ -62,8 +78,8 @@ def primary(ref: Path) -> dict:
     return {
         **summarize(data),
         'by_depth': {str(k): summarize(g) for k, g in data.groupby('depth')},
-        'by_task': {str(k): summarize(g) for k, g in data.groupby('task')},
-        'per_run': rows,
+        'by_task': {str(k): summarize(g) for k, g in data.groupby('analysis_task')},
+        'per_run': data.to_dict('records'),
     }
 
 

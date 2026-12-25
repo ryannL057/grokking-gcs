@@ -192,6 +192,8 @@ def train_transformer(
     if config_overrides is not None:
         config.update(config_overrides)
         config['device'] = device
+    if grad_clip is not None:
+        config['grad_clip'] = grad_clip
     if init_checkpoint is not None or freeze != 'none':
         config['init_checkpoint'] = init_checkpoint
         config['init_checkpoint_sha256'] = (
@@ -215,6 +217,7 @@ def train_transformer(
         task=task,
         reserve_fraction=config.get('reserve_fraction', 0.0),
         include_reserved_in_train=config.get('include_reserved_in_train', False),
+        legacy_split_rng=config.get('legacy_split_rng', False),
     )
     print(f"  Train: {len(train_data)}, Test: {len(test_data)}")
 
@@ -236,6 +239,10 @@ def train_transformer(
                 param.requires_grad_(False)
         print(f"  Frozen ({freeze}): {', '.join(frozen_names)}")
 
+    if save_checkpoints and config.get('record_after_update') and start_epoch == 0:
+        torch.save({'epoch': 0, 'completed_updates': 0, 'model_state_dict': model.state_dict(),
+                    'config': config}, output_path / 'initial.pth')
+
     # Checkpoint callback
     saved_checkpoints = []
 
@@ -244,6 +251,7 @@ def train_transformer(
             ckpt_path = checkpoints_path / f'{act_type.lower()}_epoch_{epoch:05d}.pth'
             torch.save({
                 'epoch': epoch,
+                'completed_updates': epoch + int(config.get('record_after_update', False)),
                 'model_state_dict': model.state_dict(),
                 'config': config
             }, ckpt_path)
@@ -261,7 +269,10 @@ def train_transformer(
         record_frequency=config['record_frequency'],
         device=device,
         verbose=True,
+        record_after_update=config.get('record_after_update', False),
         checkpoint_callback=checkpoint_callback,
+        optimizer_type=config.get('optimizer', 'AdamW'),
+        betas=tuple(config.get('betas', (0.9, 0.98))),
         max_grad_norm=grad_clip,
         wd_attn=wd_attn,
         wd_mlp=wd_mlp,
@@ -273,6 +284,7 @@ def train_transformer(
     final_ckpt_path = checkpoints_path / f'{act_type.lower()}_epoch_{total_epochs-1:05d}.pth'
     torch.save({
         'epoch': total_epochs - 1,
+        'completed_updates': total_epochs,
         'model_state_dict': model.state_dict(),
         'config': config
     }, final_ckpt_path)
@@ -294,6 +306,13 @@ def train_transformer(
     if compute_gcs:
         print("\nComputing GCS with final geometry...")
 
+        # Three archived trajectories use a reference from before the training endpoint.
+        ref_epoch = config.get('reference_epoch', total_epochs - 1)
+        if ref_epoch != total_epochs - 1:
+            ref_file = checkpoints_path / f'{act_type.lower()}_epoch_{ref_epoch:05d}.pth'
+            reference = torch.load(ref_file, map_location=device, weights_only=False)
+            model.load_state_dict(reference['model_state_dict'])
+
         # Build final geometry/geometries
         if num_layers > 1:
             last_layer = num_layers - 1
@@ -312,6 +331,7 @@ def train_transformer(
                     d=config['analysis_d'],
                     device=device,
                     layer_idx=layer_idx,
+                    sample_indices=config.get('reference_indices') if layer_idx == last_layer else None,
                     hook_point='hook_resid_post'
                 )
 
@@ -331,6 +351,7 @@ def train_transformer(
                 N=config['analysis_N'],
                 k=config['analysis_k'],
                 d=config['analysis_d'],
+                sample_indices=config.get('reference_indices'),
                 device=device
             )
             final_geometries = {0: final_geometry}

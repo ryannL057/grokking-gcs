@@ -8,7 +8,7 @@ Forty targets are supported. The response-norm control remains incomplete: its h
 |---|---|---|---|
 | `fig01` | The score and its trajectories | numeric recomputation | passed |
 | `fig02` | Attention and MLP trajectories across depths | numeric recomputation | passed |
-| `fig03` | Accuracy after activation patching and parameter resets | numeric recomputation | passed |
+| `fig03` | Replacing attention costs the final model more accuracy than replacing the MLP | numeric recomputation | passed |
 | `fig04` | Changing the probed token position changes the measured response | numeric recomputation | passed |
 | `fig05` | Coherence trajectories with three references from the same run | numeric recomputation | passed |
 | `fig06` | Number of probe directions | numeric recomputation | passed |
@@ -26,7 +26,7 @@ Forty targets are supported. The response-norm control remains incomplete: its h
 | `tab04` | Changes captured by selected windows on held-out runs | numeric recomputation | passed |
 | `tab05` | Evidence sets, their scope and where they are reported | descriptive metadata | passed |
 | `tab06` | Recorded ranges for the 104 primary runs | numeric recomputation | passed |
-| `tab07` | Representative wall-clock times (single RTX 4090) | descriptive metadata | passed |
+| `tab07` | Wall-clock times of four one-layer runs (single RTX 4090, from file timestamps) | descriptive metadata | passed |
 | `tab08` | Alternative aggregations across 35 one-layer runs | numeric recomputation | passed |
 | `tab09` | Trajectory criteria by operation, pooled over one to three layers | numeric recomputation | passed |
 | `tab10` | Null baselines for the 104-run schedule criteria (post hoc) | numeric recomputation | passed |
@@ -35,10 +35,10 @@ Forty targets are supported. The response-norm control remains incomplete: its h
 | `tab13` | Operand-swap distances within the coherence window | numeric recomputation | passed |
 | `tab14` | Attention GCS and restricted Fourier progress before grokking | numeric recomputation | passed |
 | `tab15` | Full and partial resets in 17 addition/multiplication runs | numeric recomputation | passed |
-| `app_scope` | Architecture and group scope pilots | aggregate per run metrics | passed |
+| `app_scope` | Architecture and group pilots, including S5 thresholds | aggregate per run metrics | passed |
 | `app_endpoints` | Truncated trajectories and non-grokking controls | aggregate per run metrics | passed |
 | `app_measurement` | Probe, SVD, Procrustes and detached-gradient checks | numeric recomputation | passed |
-| `app_order` | Signed order of attention and MLP upturns | numeric recomputation | passed |
+| `app_order` | Upturn order, numerical precision and reference sensitivity | numeric recomputation | passed |
 | `app_robustness` | Cluster bootstrap and leave-one-factor-out | numeric recomputation | passed |
 | `app_selectors` | Six-seed selection and reference/geometry controls | aggregate per run metrics | passed |
 | `app_interventions` | Recovery, alternative donors, reverse-patching gap closure and nine fixed-component arms | numeric recomputation | passed |
@@ -52,6 +52,9 @@ The machine-readable [registry](../manifests/paper_map.json) gives input paths a
 
 | Reported claim | Target / JSON output key |
 |---|---|
+| Float64, endpoint-reference and upturn comparisons | `app_order.sensitivity` |
+| Non-grokking controls below 50% | `app_endpoints.non_grok.below_half` |
+| S5 thresholds and edge rules | `app_scope.s5.joint_by_rule_and_threshold` |
 | Threshold-halving/doubling 88–97 matches | `app_robustness.threshold_sweep` |
 | Procrustes 6/8 vs 0/8 pre-grok; 6/8 post-grok recovery | `app_measurement.procrustes_shape` |
 | Six-seed 10k-bootstrap intervals | `app_selectors.six_seed_attention_ci` |
@@ -60,6 +63,14 @@ The machine-readable [registry](../manifests/paper_map.json) gives input paths a
 | Grok-free circular-shift null rates | `app_selectors.grok_free.null_rates` |
 | 36 planned endpoints, p97 counterexample and downstream sites | `app_interventions.task_algebra` |
 
-Figure and table numbers, titles, pages and values follow the November 2026 NeurIPS camera-ready PDF.
+Figure and table numbers, titles, pages and values follow the December revision of the NeurIPS paper.
 
-The [additional analyses](../arxiv_additions/README.md) use the numbering of an unpublished extended draft. Run `python arxiv_additions/appendix_e.py --check` to compare the [two task label corrections](../arxiv_additions/README.md#two-relabeled-runs) with `tab09` and `app_robustness`. The corrections affect the addition and multiplication rows and the lower bound of the attention interval.
+Run `python arxiv_additions/appendix_e.py --check` to verify these [additional analyses](../arxiv_additions/README.md).
+
+| NeurIPS result | Output in `appendix_e.json` with `--output outputs/extra` |
+|---|---|
+| Median same-answer share among one-layer neighbor pairs at N = 200, 9.8% (Section 2.1 and Appendix B.5) | `E3_answer_sharing.one_layer.median` |
+| Mean MLP accuracy drops for plateau, near 0.8 times the grokking epoch and t⁻, 0.21, 0.18 and 0.03 (Section 4.2 and Appendix D.1) | `E2_reset_costs_by_donor.donor_table` |
+| [Stored and corrected labels](../arxiv_additions/README.md#two-relabeled-runs) for Table 9 and the cluster bootstrap | `relabeled_runs` |
+
+The main `tab09` and `app_robustness` targets use the corrected labels. `gap_reference_sampling` covers a separate check on the full training inputs of three models.

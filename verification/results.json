@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-05",
+  "verified_on": "2026-12-24",
   "environment": {
     "numpy": "1.26.4",
     "scipy": "1.15.3",
@@ -8,13 +8,12 @@
     "torch": "2.7.1",
     "transformer-lens": "2.16.1",
     "datasets": "4.0.0",
-    "pyarrow": "20.0.0"
+    "pyarrow": "20.0.0",
+    "pytest": "8.4.2"
   },
   "tests": {
-    "local_passed": 100,
-    "local_seconds": 22.03,
-    "github_model_job_passed": 100,
-    "github_cached_job_passed": 32,
+    "local_passed": 110,
+    "local_seconds": 26.12,
     "workflow": "../.github/workflows/verify.yml"
   },
   "reproduction": {
@@ -23,12 +22,32 @@
     "failed": 0,
     "expected_exit_code": 1,
     "incomplete_target": "gap_jvp_norms",
-    "report": "reproduction.json"
+    "report": "reproduction.json",
+    "supplementary_checks": 198,
+    "figure_and_table_pages_checked": 29,
+    "matching_pdf_renders_at_180_dpi": [
+      "fig01",
+      "fig02",
+      "fig03",
+      "fig04",
+      "fig05",
+      "fig09",
+      "fig10",
+      "fig11",
+      "fig12",
+      "fig13",
+      "fig14"
+    ],
+    "independent_raster_replots": [
+      "fig06",
+      "fig07",
+      "fig08"
+    ]
   },
   "artifacts": {
-    "count": 519,
-    "bytes": 38436942,
-    "manifest_sha256": "7772f6ec038d429e4e31ad86941323a5163bddf356d2e68f340ed44c6fe37cfe"
+    "count": 525,
+    "bytes": 39188522,
+    "manifest_sha256": "0f467068583d761aa7a8640e848dadf0d51fef4296d43f67571bd39bc09e6a16"
   },
   "examples": {
     "gcs": {
@@ -46,7 +65,7 @@
       "alignment": "cosine",
       "reference": "examples/checkpoints/geometry.npz"
     },
-    "absolute_gcs_errors": {
+    "gcs_absolute_error": {
       "overall_path": 3.008282760674774e-07,
       "attention_path": 5.495867725358039e-07,
       "mlp_path": 4.919026537208993e-07
@@ -68,46 +87,37 @@
     }
   },
   "package": {
-    "wheel_sha256": "db9687e827376c38567c5a147016f4ddb8f25e9a1127c76aa6b25885471c689d",
-    "noneditable_install_used": true,
-    "reader_command_checks": [
-      {
-        "command": "wheel-build",
-        "exit_code": 0
+    "wheel_sha256": "3a8fe78b5f4cc127f424832b55a74e6499f6a137584156df73935d6a7ab637d0",
+    "noneditable_install_used": true
+  },
+  "prefix_checks": {
+    "description": "CPU, full training split through epoch 200. Accuracy pairs give the archive then the replay. The shorter runs use a reduced post-training geometry solely to exercise scoring.",
+    "runs": {
+      "1l_gelu_add_s777": {
+        "epoch_0_weight_max_abs": 2.711719737646945e-14,
+        "epoch_200_weight_max_abs": 8.458511668862911e-12,
+        "epoch_200_test_accuracy": [
+          0.0016780401347205043,
+          0.001678040049222508
+        ]
       },
-      {
-        "command": "wheel-install",
-        "exit_code": 0
+      "1l_relu_add_s42": {
+        "epoch_0_weight_max_abs": 0.0,
+        "epoch_200_weight_max_abs": 4.275746423587634e-13,
+        "epoch_200_test_accuracy": [
+          0.0069358988701197005,
+          0.0069358988701197005
+        ]
       },
-      {
-        "command": "installed-import",
-        "exit_code": 0
-      },
-      {
-        "command": "artifacts",
-        "exit_code": 0
-      },
-      {
-        "command": "quickstart",
-        "exit_code": 0
-      },
-      {
-        "command": "gcs-example",
-        "exit_code": 0
-      },
-      {
-        "command": "reset-example",
-        "exit_code": 0
-      },
-      {
-        "command": "training-demo",
-        "exit_code": 0
-      },
-      {
-        "command": "paper-dry-run",
-        "exit_code": 0
+      "3l_relu_add_s777": {
+        "epoch_0_weight_max_abs": 1.2573275753879898e-14,
+        "epoch_200_weight_max_abs": 2.7020052861814747e-14,
+        "epoch_200_test_accuracy": [
+          0.027296118438243866,
+          0.027296118134019467
+        ]
       }
-    ]
+    }
   },
   "full_historical_training_and_intervention_cohorts_rerun": false
 }

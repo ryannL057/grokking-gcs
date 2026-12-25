@@ -3,7 +3,7 @@
   "fraction": 0.3,
   "seed": 777,
   "task": "add",
-  "lr": 0.001,
+  "lr": 0.0005,
   "weight_decay": 1.0,
   "optimizer": "AdamW",
   "betas": [
@@ -26,5 +26,8 @@
   "act_type": "SiLU",
   "use_ln": false,
   "total_epochs": 30000,
-  "device": "cpu"
+  "device": "cpu",
+  "grad_clip": 1.0,
+  "record_after_update": true,
+  "reference_epoch": 20000
 }

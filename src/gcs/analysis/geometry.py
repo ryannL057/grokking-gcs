@@ -17,7 +17,7 @@ from gcs.core.constants import (
 
 
 def sample_data_points(model, train_data, N=200, device='cuda:0',
-                       layer_idx=-1, hook_point='hook_resid_post'):
+                       layer_idx=-1, hook_point='hook_resid_post', sample_indices=None):
     """
     Sample N points and extract network-processed representations.
 
@@ -33,7 +33,11 @@ def sample_data_points(model, train_data, N=200, device='cuda:0',
         (X_sample, X_prompts): Hidden states and original prompts
     """
     total_train_size = len(train_data) # (3830)
-    sample_indices = torch.randperm(total_train_size)[:N] # (200)
+    if sample_indices is None:
+        sample_indices = torch.randperm(total_train_size)[:N]
+    elif (len(sample_indices) != N or len(set(sample_indices)) != N
+          or any(type(i) is not int or i < 0 or i >= total_train_size for i in sample_indices)):
+        raise ValueError('Expected N distinct, valid training indices')
 
     sampled_prompts = []
     for idx in sample_indices:
@@ -295,7 +299,7 @@ def build_complete_geometric_structure(model, train_data, N=200, k=15, d=8,
                                        hook_point='hook_resid_post',
                                        model_type='transformer',
                                        embedding_type=None,
-                                       normalize_for_knn=False):
+                                       normalize_for_knn=False, sample_indices=None):
     """
     Build complete geometric structure for GMN-TSA analysis.
 
@@ -328,7 +332,8 @@ def build_complete_geometric_structure(model, train_data, N=200, k=15, d=8,
     elif model_type == 'mlp':
         X_sample, X_prompts = sample_mlp_data_points(model, train_data, N, device, layer_idx)
     else:
-        X_sample, X_prompts = sample_data_points(model, train_data, N, device, layer_idx, hook_point)
+        X_sample, X_prompts = sample_data_points(
+            model, train_data, N, device, layer_idx, hook_point, sample_indices)
 
     print(f"  Extracted representations: {X_sample.shape}")
 
