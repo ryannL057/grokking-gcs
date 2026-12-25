@@ -12,7 +12,7 @@ In 17 one-layer addition and multiplication runs, replacing the final model's at
 
 [GCS from scratch](examples/gcs_from_scratch.ipynb) · [Figures and tables](#reproduce-figures-and-tables) · [GCS and interventions](#measure-gcs-and-reset-a-component) · [Training](#train-a-model) · [Paper result index](docs/coverage.md)
 
-[![Attention and MLP coherence during grokking](docs/assets/overview.png)](https://raw.githubusercontent.com/ryannL057/grokking-gcs/main/docs/assets/overview.png)
+[![Attention and MLP coherence during grokking](https://cdn.jsdelivr.net/gh/ryannL057/grokking-gcs@0e36c73aee03c1410d36a632728db8d56b4bbce9/docs/assets/overview.png)](https://raw.githubusercontent.com/ryannL057/grokking-gcs/main/docs/assets/overview.png)
 
 ## Installation
 
